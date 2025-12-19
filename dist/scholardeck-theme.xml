@@ -1,0 +1,5053 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<!--
+============================================
+SCHOLARDECK BLOGGER THEME
+============================================
+A modular, SEO-optimized, production-ready Blogger theme.
+
+GitHub: https://github.com/codermillat/scholardeck-blogger-theme
+Demo: https://scholardeck.blogspot.com
+License: MIT
+
+============================================
+CUSTOM SEO TAGS SECTION
+============================================
+Add your custom meta tags, verification codes, and SEO elements here.
+
+IMPORTANT: The "custom-seo" widget section is in the body (not head) because
+Blogger's b:section elements cannot be placed inside <head>. For meta tags
+that MUST be in <head>, edit the theme XML directly in the <head> section above.
+
+For verification codes and other meta tags that work in body, use Blogger's
+Layout interface to add an HTML widget to the "custom-seo" section.
+
+SEARCH ENGINE VERIFICATION CODES:
+================================
+
+Google Search Console Verification:
+<meta name="google-site-verification" content="YOUR_GOOGLE_VERIFICATION_CODE_HERE"/>
+
+Bing Webmaster Verification:
+<meta name="msvalidate.01" content="YOUR_BING_VERIFICATION_CODE_HERE"/>
+
+Pinterest Verification:
+<meta name="p:domain_verify" content="YOUR_PINTEREST_VERIFICATION_CODE_HERE"/>
+
+Yandex Webmaster Verification:
+<meta name="yandex-verification" content="YOUR_YANDEX_VERIFICATION_CODE_HERE"/>
+
+CUSTOM META TAGS:
+=================
+
+Custom Meta Keywords (for older search engines):
+<meta name="keywords" content="keyword1, keyword2, keyword3"/>
+
+Author Meta Tag:
+<meta name="author" content="Your Name"/>
+
+Geo Tags (for local SEO):
+<meta name="geo.region" content="US-CA"/>
+<meta name="geo.placename" content="San Francisco"/>
+<meta name="geo.position" content="37.7749;-122.4194"/>
+<meta name="ICBM" content="37.7749, -122.4194"/>
+
+OPEN GRAPH CUSTOMIZATION:
+=========================
+
+Custom Open Graph Image (override default):
+<meta property="og:image" content="https://yourdomain.com/custom-image.jpg"/>
+<meta property="og:image:width" content="1200"/>
+<meta property="og:image:height" content="630"/>
+
+Custom Open Graph Title:
+<meta property="og:title" content="Your Custom Title"/>
+
+Custom Open Graph Description:
+<meta property="og:description" content="Your custom description for social sharing"/>
+
+TWITTER CARD CUSTOMIZATION:
+===========================
+
+Twitter Site Handle:
+<meta name="twitter:site" content="@YourTwitterHandle"/>
+
+Twitter Creator Handle:
+<meta name="twitter:creator" content="@AuthorTwitterHandle"/>
+
+Custom Twitter Image:
+<meta name="twitter:image" content="https://yourdomain.com/twitter-image.jpg"/>
+
+CANONICAL URL OVERRIDE:
+=======================
+
+Custom Canonical URL (use with caution):
+<link rel="canonical" href="https://yourdomain.com/preferred-url"/>
+
+ADDITIONAL SEO ELEMENTS:
+========================
+
+Favicon:
+<link rel="icon" type="image/png" href="https://yourdomain.com/favicon.png"/>
+
+Apple Touch Icon:
+<link rel="apple-touch-icon" href="https://yourdomain.com/apple-touch-icon.png"/>
+
+RSS Feed Link:
+<link rel="alternate" type="application/rss+xml" title="RSS Feed" href="https://yourdomain.com/feeds/posts/default"/>
+
+============================================
+-->
+<html xmlns:b="http://www.google.com/2005/gml/b" xmlns:data="http://www.google.com/2005/gml/data" xmlns:expr="http://www.google.com/2005/gml/expr">
+  <head>
+    <script type="text/javascript">
+//<![CDATA[
+if (window.location.protocol !== 'https:' && window.location.hostname !== 'localhost' && !window.location.hostname.endsWith('.localhost')) {
+  window.location.replace('https:' + window.location.href.substring(window.location.protocol.length));
+}
+//]]>
+</script>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=5.0"/>
+    <b:if cond='data:blog.pageType == "item"'>
+      <meta name="author" expr:content="data:post.author.name"/>
+    </b:if>
+    <meta name="publisher" expr:content="data:blog.title"/>
+    <meta name="theme-color" content="#1a365d"/>
+    <meta name="mobile-web-app-capable" content="yes"/>
+    <meta name="apple-mobile-web-app-capable" content="yes"/>
+    <meta name="apple-mobile-web-app-status-bar-style" content="default"/>
+    <meta name="format-detection" content="telephone=no"/>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge"/>
+    <meta http-equiv="content-language" content="en"/>
+    <title>
+      <b:if cond='data:blog.pageType == "item"'>
+        <data:blog.pageName/>
+         | 
+        <data:blog.title/>
+      <b:else/>
+        <b:if cond='data:blog.pageType == "index"'>
+          <data:blog.title/>
+        <b:else/>
+          <data:blog.pageName/>
+           | 
+          <data:blog.title/>
+        </b:if>
+      </b:if>
+    </title>
+    <b:if cond='data:blog.pageType == "item"'>
+      <meta name="description" expr:content="data:post.snippet"/>
+    <b:else/>
+      <meta name="description" expr:content="data:blog.metaDescription"/>
+    </b:if>
+    <b:if cond='data:blog.pageType == "archive"'>
+      <meta name="robots" content="noindex, follow"/>
+    <b:else/>
+      <b:if cond='data:blog.searchQuery'>
+        <meta name="robots" content="noindex, follow"/>
+      <b:else/>
+        <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large"/>
+      </b:if>
+    </b:if>
+    <link rel="canonical" expr:href="data:blog.canonicalUrl"/>
+    <link rel="alternate" hreflang="en" expr:href="data:blog.canonicalUrl"/>
+    <b:if cond='data:blog.isMobileRequest'>
+      <link rel="alternate" media="only screen and (max-width: 640px)" expr:href="data:blog.canonicalUrl"/>
+    </b:if>
+    <b:if cond='data:blog.pageType == "item"'>
+      <meta property="og:type" content="article"/>
+    <b:else/>
+      <meta property="og:type" content="website"/>
+    </b:if>
+    <b:if cond='data:blog.pageType == "item"'>
+      <meta property="og:title" expr:content="data:blog.pageName"/>
+    <b:else/>
+      <meta property="og:title" expr:content="data:blog.title"/>
+    </b:if>
+    <b:if cond='data:blog.pageType == "item"'>
+      <meta property="og:description" expr:content="data:post.snippet"/>
+    <b:else/>
+      <meta property="og:description" expr:content="data:blog.metaDescription"/>
+    </b:if>
+    <meta property="og:url" expr:content="data:blog.canonicalUrl"/>
+    <meta property="og:site_name" expr:content="data:blog.title"/>
+    <b:if cond='data:blog.pageType == "item"'>
+      <b:if cond='data:post.featuredImage'>
+        <meta property="og:image" expr:content="data:post.featuredImage"/>
+      <b:else/>
+        <meta property="og:image" expr:content="data:blog.postImageUrl"/>
+      </b:if>
+    </b:if>
+    <meta property="og:locale" content="en_US"/>
+    <meta name="twitter:card" content="summary_large_image"/>
+    <b:if cond='data:blog.pageType == "item"'>
+      <meta name="twitter:title" expr:content="data:blog.pageName"/>
+    <b:else/>
+      <meta name="twitter:title" expr:content="data:blog.title"/>
+    </b:if>
+    <b:if cond='data:blog.pageType == "item"'>
+      <meta name="twitter:description" expr:content="data:post.snippet"/>
+    <b:else/>
+      <meta name="twitter:description" expr:content="data:blog.metaDescription"/>
+    </b:if>
+    <b:if cond='data:blog.pageType == "item"'>
+      <b:if cond='data:post.featuredImage'>
+        <meta name="twitter:image" expr:content="data:post.featuredImage"/>
+      </b:if>
+    </b:if>
+    <b:if cond='data:blog.pageType == "item"'>
+      <meta property="article:published_time" expr:content="data:post.timestampISO8601"/>
+      <meta property="article:modified_time" expr:content="data:post.lastUpdatedISO8601"/>
+      <meta property="article:author" expr:content="data:post.author.name"/>
+      <meta property="article:section" content="Education"/>
+      <b:if cond='data:post.labels'>
+        <b:loop values="data:post.labels" var="label">
+          <meta property="article:tag" expr:content="data:label.name"/>
+        </b:loop>
+      </b:if>
+    </b:if>
+    <link rel="preconnect" href="https://fonts.googleapis.com"/>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous"/>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Poppins:wght@500;600;700&amp;display=swap"/>
+    <script type="application/ld+json">//<![CDATA[
+{
+  "@context": "https://schema.org",
+  "@type": "EducationalOrganization",
+  "name": "<data:blog.title/>",
+  "url": "<data:blog.homepageUrl/>",
+  "logo": "<data:blog.bloggerUrl/>/img/logo.png",
+  "description": "<data:blog.metaDescription/>"
+}
+//]]></script>
+    <script type="application/ld+json">//<![CDATA[
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "<data:blog.title/>",
+  "url": "<data:blog.homepageUrl/>",
+  "potentialAction": {
+    "@type": "SearchAction",
+    "target": {
+      "@type": "EntryPoint",
+      "urlTemplate": "<data:blog.homepageUrl/>search?q={search_term_string}"
+    },
+    "query-input": "required name=search_term_string"
+  }
+}
+//]]></script>
+    <script type="application/ld+json">//<![CDATA[
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "<data:blog.title/>",
+  "url": "<data:blog.homepageUrl/>",
+  "logo": {
+    "@type": "ImageObject",
+    "url": "<data:blog.homepageUrl/>favicon.ico"
+  },
+  "contactPoint": {
+    "@type": "ContactPoint",
+    "contactType": "customer service",
+    "availableLanguage": ["English", "Bengali"]
+  }
+}
+//]]></script>
+    <b:if cond='data:blog.pageType == "item"'>
+      &lt;!-- FAQ Schema would go here if data was available --&gt;
+    </b:if>
+  </head>
+  <b:skin><![CDATA[<Variable name="color.primary" description="Primary brand color (deep blue/navy for trust)" type="color" default="#1a365d" value="#1a365d"/>
+<Variable name="color.secondary" description="Secondary accent color (green/teal for growth)" type="color" default="#2f855a" value="#2f855a"/>
+<Variable name="color.background" description="Page background color" type="color" default="#ffffff" value="#ffffff"/>
+<Variable name="color.backgroundAlt" description="Alternative background color (light gray)" type="color" default="#f7fafc" value="#f7fafc"/>
+<Variable name="color.text" description="Primary text color" type="color" default="#1a202c" value="#1a202c"/>
+<Variable name="color.textMuted" description="Muted/secondary text color (WCAG AA compliant)" type="color" default="#5a6778" value="#5a6778"/>
+<Variable name="color.link" description="Link color" type="color" default="#2b6cb0" value="#2b6cb0"/>
+<Variable name="color.linkHover" description="Link hover color" type="color" default="#1a365d" value="#1a365d"/>
+<Variable name="font.body" description="Body text font family" type="font" default="Inter" value="Inter"/>
+<Variable name="font.heading" description="Heading font family" type="font" default="Poppins" value="Poppins"/>
+<Variable name="layout.sidebarPosition" description="Sidebar Position (left, right, none)" type="string" default="right" value="right"/>
+<Variable name="layout.showSidebar" description="Show or hide sidebar" type="string" default="true" value="true"/>
+<Variable name="layout.contentWidth" description="Content Width (normal, wide, full)" type="string" default="normal" value="normal"/>
+<Variable name="layout.showHero" description="Show Hero Section on Homepage" type="string" default="true" value="true"/>
+<Variable name="layout.showFeatured" description="Show Featured Section on Homepage" type="string" default="true" value="true"/>
+<Variable name="layout.showStats" description="Show Stats/Trust Indicators Section" type="string" default="true" value="true"/>
+<Variable name="layout.stickyHeader" description="Enable sticky header navigation" type="string" default="true" value="true"/>
+<Variable name="layout.showToc" description="Show table of contents on posts" type="string" default="true" value="true"/>
+/* CSS Reset - Modern Normalize */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  -moz-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  overflow-x: hidden;
+}
+
+body {
+  min-height: 100vh;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+  width: 100%;
+  max-width: 100vw;
+}
+
+img, picture, video, canvas, svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+input, button, textarea, select {
+  font: inherit;
+}
+
+p, h1, h2, h3, h4, h5, h6 {
+  overflow-wrap: break-word;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+ul, ol {
+  list-style: none;
+}
+
+table {
+  border-collapse: collapse;
+  border-spacing: 0;
+}
+
+/* CSS Custom Properties from Theme Variables */
+:root {
+  --color-primary: $(color.primary);
+  --color-secondary: $(color.secondary);
+  --color-background: $(color.background);
+  --color-backgroundAlt: $(color.backgroundAlt);
+  --color-text: $(color.text);
+  --color-textMuted: $(color.textMuted);
+  --color-link: $(color.link);
+  --color-linkHover: $(color.linkHover);
+  --font-body: $(font.body);
+  --font-heading: $(font.heading);
+  
+  /* Spacing scale */
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2rem;
+  --space-2xl: 3rem;
+  --space-3xl: 4rem;
+  
+  /* Typography scale */
+  --font-size-xs: 0.75rem;
+  --font-size-sm: 0.875rem;
+  --font-size-base: 1rem;
+  --font-size-lg: 1.125rem;
+  --font-size-xl: 1.25rem;
+  --font-size-2xl: 1.5rem;
+  --font-size-3xl: 1.875rem;
+  --font-size-4xl: 2.25rem;
+  
+  /* Line heights */
+  --line-height-tight: 1.25;
+  --line-height-normal: 1.6;
+  --line-height-relaxed: 1.75;
+  
+  /* Border radius */
+  --radius-sm: 0.25rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+  --radius-full: 9999px;
+  
+  /* Shadows - Premium */
+  --shadow-sm: 0 2px 4px rgba(0,0,0,0.02), 0 1px 0 rgba(0,0,0,0.06);
+  --shadow-md: 0 8px 16px -4px rgba(0,0,0,0.08), 0 2px 4px -2px rgba(0,0,0,0.04);
+  --shadow-lg: 0 16px 32px -8px rgba(0,0,0,0.12), 0 4px 8px -4px rgba(0,0,0,0.06);
+  --shadow-xl: 0 24px 48px -12px rgba(0,0,0,0.18);
+  --shadow-inner: inset 0 2px 4px 0 rgba(0, 0, 0, 0.06);
+  
+  /* Gradients */
+  --gradient-primary: linear-gradient(135deg, var(--color-primary) 0%, #2a4a7f 100%);
+  --gradient-secondary: linear-gradient(135deg, var(--color-secondary) 0%, #38a169 100%);
+  --gradient-glass: linear-gradient(180deg, rgba(255, 255, 255, 0.9) 0%, rgba(255, 255, 255, 0.7) 100%);
+  
+  /* Transitions */
+  --transition-fast: 150ms ease;
+  --transition-normal: 250ms ease;
+  
+  /* Container max widths */
+  --container-sm: 640px;
+  --container-md: 768px;
+  --container-lg: 1024px;
+  --container-xl: 1280px;
+}
+
+/* Typography - Base Styles */
+/* Requirements: 5.4 - minimum 16px body text */
+body {
+  font-family: var(--font-body), -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-size: 16px;
+  font-size: var(--font-size-base);
+  color: var(--color-text);
+  background-color: var(--color-background);
+  line-height: var(--line-height-normal);
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading), var(--font-body), sans-serif;
+  font-weight: 600;
+  line-height: var(--line-height-tight);
+  color: var(--color-text);
+}
+
+h1 {
+  font-size: var(--font-size-4xl);
+  margin-bottom: var(--space-lg);
+}
+
+h2 {
+  font-size: var(--font-size-3xl);
+  margin-bottom: var(--space-md);
+}
+
+h3 {
+  font-size: var(--font-size-2xl);
+  margin-bottom: var(--space-md);
+}
+
+h4 {
+  font-size: var(--font-size-xl);
+  margin-bottom: var(--space-sm);
+}
+
+h5 {
+  font-size: var(--font-size-lg);
+  margin-bottom: var(--space-sm);
+}
+
+h6 {
+  font-size: var(--font-size-base);
+  margin-bottom: var(--space-sm);
+}
+
+p {
+  margin-bottom: var(--space-md);
+}
+
+a {
+  color: var(--color-link);
+  transition: all var(--transition-fast);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+}
+
+a:hover {
+  color: var(--color-linkHover);
+}
+
+strong, b {
+  font-weight: 600;
+}
+
+/* Readable content width */
+.prose {
+  max-width: 65ch;
+}
+
+.prose p,
+.prose ul,
+.prose ol {
+  margin-bottom: var(--space-md);
+}
+
+.prose ul,
+.prose ol {
+  padding-left: var(--space-lg);
+}
+
+.prose ul {
+  list-style-type: disc;
+}
+
+.prose ol {
+  list-style-type: decimal;
+}
+
+.prose li {
+  margin-bottom: var(--space-xs);
+}
+
+/* Responsive Grid System - Mobile First */
+/* Requirements: 1.1, 1.2, 1.3 */
+
+/* Prevent horizontal overflow globally */
+.site-wrapper,
+main,
+article,
+section,
+aside,
+header,
+footer,
+nav {
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+/* Container */
+.container {
+  width: 100%;
+  max-width: var(--container-xl);
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: var(--space-md);
+  padding-right: var(--space-md);
+  overflow: hidden;
+}
+
+/* Flexbox utilities */
+.flex {
+  display: flex;
+}
+
+.flex-col {
+  flex-direction: column;
+}
+
+.flex-wrap {
+  flex-wrap: wrap;
+}
+
+.items-center {
+  align-items: center;
+}
+
+.items-start {
+  align-items: flex-start;
+}
+
+.justify-center {
+  justify-content: center;
+}
+
+.justify-between {
+  justify-content: space-between;
+}
+
+.gap-sm {
+  gap: var(--space-sm);
+}
+
+.gap-md {
+  gap: var(--space-md);
+}
+
+.gap-lg {
+  gap: var(--space-lg);
+}
+
+/* Grid utilities */
+.grid {
+  display: grid;
+}
+
+.grid-cols-1 {
+  grid-template-columns: repeat(1, minmax(0, 1fr));
+}
+
+/* Main layout - mobile first (single column) */
+.layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-lg);
+}
+
+.main-content {
+  min-width: 0;
+}
+
+.sidebar {
+  display: none;
+}
+
+/* Tablet breakpoint - 768px */
+@media (min-width: 768px) {
+  .container {
+    padding-left: var(--space-lg);
+    padding-right: var(--space-lg);
+  }
+  
+  .grid-cols-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  
+  .layout {
+    gap: var(--space-xl);
+  }
+  
+  /* Tablet: still single column but wider */
+  .sidebar {
+    display: block;
+  }
+}
+
+/* Desktop breakpoint - 1024px */
+@media (min-width: 1024px) {
+  .container {
+    padding-left: var(--space-xl);
+    padding-right: var(--space-xl);
+  }
+  
+  .grid-cols-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  
+  .grid-cols-4 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  
+  /* Desktop: multi-column layout with sidebar */
+  .layout {
+    grid-template-columns: 1fr 300px;
+  }
+  
+  .layout.no-sidebar {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Wide breakpoint - 1280px */
+@media (min-width: 1280px) {
+  .layout {
+    grid-template-columns: 1fr 320px;
+  }
+}
+
+/* Spacing utilities */
+.mt-sm { margin-top: var(--space-sm); }
+.mt-md { margin-top: var(--space-md); }
+.mt-lg { margin-top: var(--space-lg); }
+.mt-xl { margin-top: var(--space-xl); }
+
+.mb-sm { margin-bottom: var(--space-sm); }
+.mb-md { margin-bottom: var(--space-md); }
+.mb-lg { margin-bottom: var(--space-lg); }
+.mb-xl { margin-bottom: var(--space-xl); }
+
+.py-sm { padding-top: var(--space-sm); padding-bottom: var(--space-sm); }
+.py-md { padding-top: var(--space-md); padding-bottom: var(--space-md); }
+.py-lg { padding-top: var(--space-lg); padding-bottom: var(--space-lg); }
+.py-xl { padding-top: var(--space-xl); padding-bottom: var(--space-xl); }
+
+.px-sm { padding-left: var(--space-sm); padding-right: var(--space-sm); }
+.px-md { padding-left: var(--space-md); padding-right: var(--space-md); }
+.px-lg { padding-left: var(--space-lg); padding-right: var(--space-lg); }
+
+/* Display utilities */
+.hidden {
+  display: none;
+}
+
+.block {
+  display: block;
+}
+
+/* Mobile-only visibility */
+@media (min-width: 768px) {
+  .mobile-only {
+    display: none !important;
+  }
+}
+
+/* Desktop-only visibility */
+.desktop-only {
+  display: none !important;
+}
+
+@media (min-width: 1024px) {
+  .desktop-only {
+    display: block !important;
+  }
+}
+
+/* Interactive Elements */
+/* Requirements: 1.4 - 44x44px minimum touch targets */
+/* Requirements: 9.2 - focus indicators */
+
+/* Buttons - ensure minimum touch target size */
+button,
+.btn,
+[role="button"] {
+  min-height: 48px;
+  min-width: 48px;
+  padding: var(--space-sm) var(--space-md);
+  border: none;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  font-weight: 500;
+  text-align: center;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: all var(--transition-normal);
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-primary {
+  background: var(--gradient-primary);
+  color: #ffffff;
+  box-shadow: 0 4px 6px rgba(26, 54, 93, 0.2);
+}
+
+.btn-primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 8px rgba(26, 54, 93, 0.3);
+  filter: brightness(1.1);
+}
+
+.btn-secondary {
+  background: var(--gradient-secondary);
+  color: #ffffff;
+  box-shadow: 0 4px 6px rgba(47, 133, 90, 0.2);
+}
+
+.btn-secondary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 8px rgba(47, 133, 90, 0.3);
+  filter: brightness(1.1);
+}
+
+/* Links as touch targets */
+a.touch-target,
+nav a {
+  min-height: 48px;
+  min-width: 48px;
+  display: inline-flex;
+  align-items: center;
+  padding: var(--space-xs) var(--space-sm);
+}
+
+/* Focus indicators - visible for keyboard navigation */
+button:focus,
+a:focus,
+input:focus,
+select:focus,
+textarea:focus,
+[tabindex]:focus {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* Remove outline for mouse users */
+button:focus:not(:focus-visible),
+a:focus:not(:focus-visible) {
+  outline: none;
+}
+
+/* Form inputs */
+input,
+textarea,
+select {
+  min-height: 48px;
+  padding: var(--space-sm) var(--space-md);
+  border: 1px solid var(--color-textMuted);
+  border-radius: var(--radius-md);
+  background-color: var(--color-background);
+  color: var(--color-text);
+  width: 100%;
+}
+
+input:hover,
+textarea:hover,
+select:hover {
+  border-color: var(--color-primary);
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(66, 153, 225, 0.2); 
+  outline: none;
+}
+
+/* Header and Navigation Styles */
+/* Requirements: 1.4 - touch targets, 1.5 - sticky nav */
+/* Requirements: 3.1-3.4, 3.8 - flexible logo modes with responsive scaling */
+
+.site-header {
+  background-color: var(--color-background);
+  border-bottom: 1px solid var(--color-backgroundAlt);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  transition: box-shadow var(--transition-normal);
+}
+
+.site-header.scrolled {
+  box-shadow: var(--shadow-md);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 64px;
+  padding-top: var(--space-sm);
+  padding-bottom: var(--space-sm);
+}
+
+/* ============================================
+   LOGO STYLES - Flexible Logo Modes
+   Requirements: 3.1, 3.2, 3.3, 3.4, 3.8, 3.9
+   ============================================ */
+
+/* Logo container */
+.header-logo-container {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+/* Logo link - touch target compliant */
+.logo-link {
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+  text-decoration: none;
+  transition: opacity var(--transition-fast);
+}
+
+.logo-link:hover {
+  opacity: 0.9;
+}
+
+.logo-link:focus {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* Image logo wrapper - responsive scaling */
+.logo-image-wrapper {
+  display: flex;
+  align-items: center;
+  max-width: 200px;
+  height: auto;
+}
+
+/* Image logo - maintains aspect ratio */
+.logo-image {
+  display: block;
+  max-width: 100%;
+  max-height: 50px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+
+/* Text logo styling */
+.text-logo {
+  font-family: var(--font-heading), sans-serif;
+  font-size: var(--font-size-xl);
+  font-weight: 700;
+  color: var(--color-primary);
+  margin: 0;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+/* Mobile logo scaling - Requirements: 3.8 */
+@media (max-width: 767px) {
+  .logo-image-wrapper {
+    max-width: 150px;
+  }
+  
+  .logo-image {
+    max-height: 40px;
+  }
+  
+  .text-logo {
+    font-size: var(--font-size-lg);
+  }
+}
+
+/* Tablet logo scaling */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .logo-image-wrapper {
+    max-width: 180px;
+  }
+  
+  .logo-image {
+    max-height: 45px;
+  }
+}
+
+/* Desktop logo sizing */
+@media (min-width: 1024px) {
+  .logo-image-wrapper {
+    max-width: 220px;
+  }
+  
+  .logo-image {
+    max-height: 60px;
+  }
+  
+  .text-logo {
+    font-size: var(--font-size-2xl);
+  }
+}
+
+/* Legacy site-logo support */
+.site-logo a {
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+  text-decoration: none;
+}
+
+.site-title {
+  font-family: var(--font-heading), sans-serif;
+  font-size: var(--font-size-xl);
+  font-weight: 700;
+  color: var(--color-primary);
+  margin: 0;
+}
+
+/* Primary Navigation - Desktop */
+.primary-nav {
+  display: none;
+}
+
+.nav-menu {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  min-width: 48px;
+  padding: var(--space-sm) var(--space-md);
+  color: var(--color-text);
+  font-weight: 500;
+  border-radius: var(--radius-md);
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+
+.nav-link:hover,
+.nav-link:focus {
+  background-color: var(--color-backgroundAlt);
+  color: var(--color-primary);
+}
+
+/* Header Actions */
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+}
+
+.header-actions-mobile {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+/* Search Toggle */
+.search-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  min-width: 48px;
+  padding: var(--space-sm);
+  background: transparent;
+  border: none;
+  color: var(--color-text);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+}
+
+.search-toggle:hover,
+.search-toggle:focus {
+  background-color: var(--color-backgroundAlt);
+  color: var(--color-primary);
+}
+
+.search-icon {
+  width: 20px;
+  height: 20px;
+}
+
+/* Search Form */
+.search-form-container {
+  padding: var(--space-md);
+  background-color: var(--color-backgroundAlt);
+  border-top: 1px solid var(--color-background);
+}
+
+.search-form-container.hidden {
+  display: none;
+}
+
+.search-form {
+  display: flex;
+  gap: var(--space-sm);
+  max-width: var(--container-md);
+  margin: 0 auto;
+}
+
+.search-input {
+  flex: 1;
+  min-height: 48px;
+}
+
+.search-submit {
+  min-height: 48px;
+  min-width: 48px;
+}
+
+/* Screen reader only utility */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Mobile Menu Toggle (Hamburger) */
+.mobile-menu-toggle {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  min-width: 48px;
+  padding: var(--space-sm);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  gap: 4px;
+}
+
+.hamburger-line {
+  display: block;
+  width: 20px;
+  height: 2px;
+  background-color: var(--color-text);
+  border-radius: 1px;
+  transition: transform var(--transition-fast), opacity var(--transition-fast);
+}
+
+.mobile-menu-toggle[aria-expanded="true"] .hamburger-line:nth-child(1) {
+  transform: translateY(6px) rotate(45deg);
+}
+
+.mobile-menu-toggle[aria-expanded="true"] .hamburger-line:nth-child(2) {
+  opacity: 0;
+}
+
+.mobile-menu-toggle[aria-expanded="true"] .hamburger-line:nth-child(3) {
+  transform: translateY(-6px) rotate(-45deg);
+}
+
+/* Mobile Navigation */
+.mobile-nav {
+  background-color: var(--color-background);
+  border-top: 1px solid var(--color-backgroundAlt);
+  padding: var(--space-md);
+}
+
+.mobile-nav.hidden {
+  display: none;
+}
+
+.mobile-nav-menu {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.mobile-nav-item {
+  border-bottom: 1px solid var(--color-backgroundAlt);
+}
+
+.mobile-nav-item:last-child {
+  border-bottom: none;
+}
+
+.mobile-nav-link {
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+  padding: var(--space-md);
+  color: var(--color-text);
+  font-weight: 500;
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+
+.mobile-nav-link:hover,
+.mobile-nav-link:focus {
+  background-color: var(--color-backgroundAlt);
+  color: var(--color-primary);
+}
+
+/* Desktop breakpoint - show primary nav, hide mobile toggle */
+@media (min-width: 1024px) {
+  .primary-nav {
+    display: block;
+  }
+  
+  .mobile-menu-toggle {
+    display: none;
+  }
+  
+  .mobile-nav {
+    display: none !important;
+  }
+  
+  .header-actions-mobile {
+    display: none;
+  }
+  
+  .header-actions {
+    display: flex;
+  }
+}
+
+/* Sidebar Styles */
+/* Requirements: 7.3 - widget placement, 1.3 - responsive hiding for mobile */
+/* Requirements: 4.1, 4.2, 4.3, 4.4 - flexible sidebar configuration */
+
+/* Sidebar container - hidden on mobile by default */
+.sidebar {
+  display: none;
+}
+
+/* Show sidebar on tablet and above */
+@media (min-width: 768px) {
+  .sidebar {
+    display: block;
+  }
+}
+
+/* ============================================
+   SIDEBAR COLLAPSE BEHAVIOR
+   Requirements: 4.3 - hide sidebar and expand main content when empty
+   ============================================ */
+
+/* Hide sidebar when the sidebar-widgets section is empty */
+.sidebar:has(.sidebar-widgets:empty) {
+  display: none !important;
+}
+
+/* Alternative: Hide sidebar when it has no visible widget children */
+.sidebar-widgets:empty {
+  display: none;
+}
+
+/* Expand main content to full width when sidebar is empty/hidden */
+/* This works with the .layout grid in generateGridSystem() */
+@media (min-width: 1024px) {
+  /* When sidebar is empty, layout becomes single column */
+  .layout:has(.sidebar:empty),
+  .layout:has(.sidebar .sidebar-widgets:empty),
+  .layout:has(.sidebar:has(.sidebar-widgets:empty)) {
+    grid-template-columns: 1fr;
+  }
+  
+  /* Fallback for browsers without :has() support - use .no-sidebar class */
+  .layout.sidebar-empty {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (min-width: 1280px) {
+  .layout:has(.sidebar:empty),
+  .layout:has(.sidebar .sidebar-widgets:empty),
+  .layout:has(.sidebar:has(.sidebar-widgets:empty)) {
+    grid-template-columns: 1fr;
+  }
+  
+  .layout.sidebar-empty {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Widget wrapper - consistent styling for all widgets */
+.widget-wrapper {
+  background-color: var(--color-background);
+  border: 1px solid var(--color-backgroundAlt);
+  border-radius: var(--radius-lg);
+  padding: var(--space-lg);
+  margin-bottom: var(--space-lg);
+}
+
+.widget-title {
+  font-family: var(--font-heading), sans-serif;
+  font-size: var(--font-size-lg);
+  font-weight: 600;
+  color: var(--color-text);
+  margin: 0 0 var(--space-md) 0;
+  padding-bottom: var(--space-sm);
+  border-bottom: 2px solid var(--color-primary);
+}
+
+.widget-content {
+  color: var(--color-text);
+}
+
+/* Popular Posts Widget */
+.popular-posts-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.popular-post-item {
+  margin-bottom: var(--space-md);
+  padding-bottom: var(--space-md);
+  border-bottom: 1px solid var(--color-backgroundAlt);
+}
+
+.popular-post-item:last-child {
+  margin-bottom: 0;
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.popular-post-link {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-sm);
+  min-height: 48px;
+  padding: var(--space-xs);
+  border-radius: var(--radius-md);
+  transition: background-color var(--transition-fast);
+}
+
+.popular-post-link:hover,
+.popular-post-link:focus {
+  background-color: var(--color-backgroundAlt);
+}
+
+.popular-post-thumbnail {
+  flex-shrink: 0;
+  width: 80px;
+  height: 60px;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+
+.popular-post-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.popular-post-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.popular-post-title {
+  display: block;
+  font-size: var(--font-size-sm);
+  font-weight: 500;
+  color: var(--color-text);
+  line-height: var(--line-height-tight);
+}
+
+/* Labels Widget (Categories) */
+.labels-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.label-item {
+  margin-bottom: var(--space-xs);
+}
+
+.label-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 48px;
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--radius-md);
+  color: var(--color-text);
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+
+.label-link:hover,
+.label-link:focus {
+  background-color: var(--color-backgroundAlt);
+  color: var(--color-primary);
+}
+
+.label-name {
+  font-weight: 500;
+}
+
+.label-count {
+  font-size: var(--font-size-sm);
+  color: var(--color-textMuted);
+}
+
+/* Sidebar Search Widget */
+.sidebar-search-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.search-input-wrapper {
+  display: flex;
+  gap: var(--space-xs);
+}
+
+.sidebar-search-input {
+  flex: 1;
+  min-height: 48px;
+  padding: var(--space-sm) var(--space-md);
+  border: 1px solid var(--color-backgroundAlt);
+  border-radius: var(--radius-md);
+  font-size: var(--font-size-sm);
+}
+
+.sidebar-search-input:focus {
+  border-color: var(--color-primary);
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(26, 54, 93, 0.1);
+}
+
+.sidebar-search-button {
+  min-height: 48px;
+  min-width: 48px;
+  padding: var(--space-sm);
+  flex-shrink: 0;
+}
+
+/* Custom HTML Widget */
+.custom-html-widget .widget-content {
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height-relaxed);
+}
+
+/* Footer Styles */
+/* Requirements: 2.1, 2.4 - Multiple footer column sections with responsive layout */
+/* Requirements: 2.2, 2.3 - Editable footer credits */
+
+.site-footer {
+  background-color: var(--color-primary);
+  color: #ffffff;
+  margin-top: var(--space-2xl);
+  overflow: hidden;
+  width: 100%;
+}
+
+.footer-inner {
+  padding: var(--space-xl) var(--space-md);
+  max-width: 100%;
+  overflow: hidden;
+}
+
+/* ============================================
+   FOOTER COLUMNS WRAPPER - Responsive Grid
+   Requirements: 2.1, 2.4 - Multi-column responsive layout
+   ============================================ */
+
+.footer-columns-wrapper {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-lg);
+  margin-bottom: var(--space-xl);
+}
+
+/* Footer column sections - each is an independent b:section */
+.footer-column-section {
+  min-width: 0;
+  overflow: hidden;
+}
+
+/* Hide empty footer column sections */
+.footer-column-section:empty {
+  display: none;
+}
+
+.footer-content {
+  display: block;
+  margin-bottom: var(--space-lg);
+}
+
+/* Footer Navigation (legacy support) */
+.footer-nav {
+  width: 100%;
+  overflow: hidden;
+}
+
+.footer-columns {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-lg);
+}
+
+.footer-column {
+  min-width: 0;
+  overflow: hidden;
+}
+
+.footer-column-title {
+  font-family: var(--font-heading), sans-serif;
+  font-size: var(--font-size-base);
+  font-weight: 600;
+  color: #ffffff;
+  margin: 0 0 var(--space-sm) 0;
+  padding-bottom: var(--space-xs);
+  border-bottom: 2px solid var(--color-secondary);
+}
+
+.footer-column-content {
+  color: rgba(255, 255, 255, 0.9);
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height-relaxed);
+}
+
+.footer-links {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.footer-link-item {
+  margin-bottom: 0;
+}
+
+.footer-link {
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+  padding: var(--space-xs) 0;
+  color: rgba(255, 255, 255, 0.85);
+  font-size: var(--font-size-sm);
+  transition: color var(--transition-fast);
+  word-break: break-word;
+}
+
+.footer-link:hover,
+.footer-link:focus {
+  color: #ffffff;
+  text-decoration: underline;
+}
+
+/* Footer Contact Widget */
+.footer-contact-widget {
+  background-color: rgba(255, 255, 255, 0.1);
+  border-radius: var(--radius-lg);
+  padding: var(--space-md);
+  margin-top: var(--space-lg);
+}
+
+.contact-form-container {
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.contact-form-container input,
+.contact-form-container textarea {
+  background-color: rgba(255, 255, 255, 0.95);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  color: var(--color-text);
+  width: 100%;
+  max-width: 100%;
+}
+
+.contact-form-container input:focus,
+.contact-form-container textarea:focus {
+  border-color: var(--color-secondary);
+  outline: 2px solid var(--color-secondary);
+  outline-offset: 2px;
+}
+
+/* Disclaimer Section */
+.footer-disclaimer {
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+  padding-top: var(--space-md);
+  margin-bottom: var(--space-md);
+}
+
+.disclaimer-container {
+  background-color: rgba(255, 255, 255, 0.1);
+  border-radius: var(--radius-md);
+  padding: var(--space-md);
+}
+
+.disclaimer-title {
+  font-family: var(--font-heading), sans-serif;
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  color: #ffffff;
+  margin: 0 0 var(--space-xs) 0;
+}
+
+.disclaimer-text {
+  font-size: var(--font-size-xs);
+  color: rgba(255, 255, 255, 0.8);
+  line-height: var(--line-height-relaxed);
+  margin: 0;
+  word-break: break-word;
+}
+
+/* ============================================
+   FOOTER CREDITS SECTION
+   Requirements: 2.2, 2.3 - Editable/deletable credits
+   ============================================ */
+
+.footer-credits-section {
+  margin-bottom: var(--space-md);
+}
+
+/* Hide empty footer credits section */
+.footer-credits-section:empty {
+  display: none;
+}
+
+.footer-credits {
+  text-align: center;
+  font-size: var(--font-size-sm);
+  color: rgba(255, 255, 255, 0.8);
+  padding: var(--space-md) 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* Copyright Section */
+.footer-copyright {
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+  padding-top: var(--space-md);
+  text-align: center;
+}
+
+.copyright-text {
+  font-size: var(--font-size-xs);
+  color: rgba(255, 255, 255, 0.7);
+  margin: 0;
+}
+
+/* Tablet breakpoint - 2 columns */
+@media (min-width: 768px) {
+  .footer-inner {
+    padding: var(--space-2xl) var(--space-lg);
+  }
+  
+  .footer-columns-wrapper {
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-xl);
+  }
+  
+  .footer-columns {
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-xl);
+  }
+  
+  .footer-column-title {
+    font-size: var(--font-size-lg);
+  }
+  
+  .disclaimer-title {
+    font-size: var(--font-size-base);
+  }
+  
+  .disclaimer-text {
+    font-size: var(--font-size-sm);
+  }
+}
+
+/* Desktop breakpoint - 4 columns */
+@media (min-width: 1024px) {
+  .footer-inner {
+    padding: var(--space-2xl);
+  }
+  
+  .footer-columns-wrapper {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  
+  .footer-columns {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  
+  .footer-content {
+    display: grid;
+    grid-template-columns: 3fr 1fr;
+    gap: var(--space-xl);
+  }
+}
+
+/* Lead Generation Components */
+/* Requirements: 6.1 - sticky CTA buttons, 6.2 - floating WhatsApp button */
+
+/* Sticky CTA Container - fixed position on bottom for mobile */
+.sticky-cta-container {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  padding: var(--space-sm);
+  box-shadow: 0 -4px 10px rgba(0, 0, 0, 0.1);
+  display: flex;
+  gap: var(--space-sm);
+  justify-content: center;
+  z-index: 999;
+  border-top: 1px solid rgba(0,0,0,0.05);
+  transform: translateY(0);
+  transition: transform var(--transition-normal);
+}
+
+/* CTA Buttons */
+.cta-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  max-width: 200px;
+  height: 44px;
+  border-radius: var(--radius-full);
+  font-weight: 600;
+  font-size: var(--font-size-sm);
+  text-decoration: none;
+  box-shadow: var(--shadow-sm);
+  transition: all var(--transition-fast);
+}
+
+.cta-icon {
+  display: flex;
+  align-items: center;
+  margin-right: var(--space-xs);
+}
+
+.cta-text {
+  white-space: nowrap;
+}
+
+.cta-counseling {
+  background: var(--gradient-primary);
+  color: #ffffff;
+}
+
+.cta-apply {
+  background: var(--gradient-secondary);
+  color: #ffffff;
+}
+
+/* WhatsApp Floating Button */
+.whatsapp-button {
+  position: fixed;
+  right: var(--space-md);
+  bottom: 80px; /* Above sticky bar */
+  width: 56px;
+  height: 56px;
+  background-color: #25D366;
+  color: white;
+  border-radius: 50%;
+  box-shadow: 0 4px 12px rgba(37, 211, 102, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  transition: transform var(--transition-normal);
+}
+
+.whatsapp-button:hover {
+  transform: scale(1.1);
+}
+
+/* Focus indicators for CTA buttons - Requirements: 9.2 */
+.cta-button:focus,
+.cta-button:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.cta-button:focus:not(:focus-visible) {
+  outline: none;
+}
+
+.whatsapp-button:focus,
+.whatsapp-button:focus-visible {
+  outline: 2px solid #25D366;
+  outline-offset: 2px;
+}
+
+.whatsapp-button:focus:not(:focus-visible) {
+  outline: none;
+}
+
+.whatsapp-icon {
+  width: 32px;
+  height: 32px;
+}
+
+/* Desktop Styles */
+@media (min-width: 768px) {
+  .sticky-cta-container {
+    display: none; /* Hide sticky bar on desktop, or move to side if requested */
+  }
+  
+  .whatsapp-button {
+    bottom: var(--space-lg);
+    right: var(--space-lg);
+  }
+}
+
+/* Ad Placement Containers */
+/* Requirements: 8.1 - designated ad areas, 8.2 - reserved height to prevent CLS */
+/* Requirements: 10.1, 10.2, 10.3, 10.4 - optional ad sections that collapse when empty */
+
+/* ============================================
+   AD SECTION STYLES - Optional and Flexible
+   Requirements: 10.1 - widget sections for header ad, in-content ad, sidebar ads, and footer ad
+   Requirements: 10.2 - ad sections do not reserve space when empty
+   Requirements: 10.3 - render ads in designated positions with appropriate styling
+   Requirements: 10.4 - reserve minimum height when ads are present to prevent CLS
+   ============================================ */
+
+/* Base ad section - collapses when empty */
+.ad-section {
+  width: 100%;
+  padding: 0;
+  margin: 0;
+}
+
+/* Ad sections collapse when empty - no reserved space */
+/* Requirements: 10.2 - ad widget sections do not reserve any space when empty */
+.ad-section:empty,
+.ad-header-section:empty,
+.ad-in-content-section:empty,
+.ad-sidebar-section:empty,
+.ad-footer-section:empty {
+  display: none !important;
+  min-height: 0 !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+/* Header ad section */
+.ad-header-section {
+  margin-bottom: var(--space-lg);
+}
+
+/* In-content ad section */
+.ad-in-content-section {
+  margin: var(--space-xl) 0;
+}
+
+/* Sidebar ad section */
+.ad-sidebar-section {
+  margin-bottom: var(--space-lg);
+}
+
+/* Footer ad section */
+.ad-footer-section {
+  margin-top: var(--space-lg);
+  margin-bottom: var(--space-lg);
+}
+
+/* Base ad container styles with reserved height */
+/* Requirements: 10.4 - reserve minimum height when ads are present */
+.ad-container {
+  min-height: 250px;
+  background-color: var(--color-backgroundAlt);
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+/* Wrapper to prevent whitespace */
+.ad-container-wrapper {
+  width: 100%;
+  padding: 0;
+  margin: 0;
+  min-height: 0;
+}
+
+/* Above-the-fold ad container */
+.ad-above-fold {
+  min-height: 90px;
+  margin-bottom: var(--space-lg);
+  width: 100%;
+}
+
+/* In-content ad placeholder */
+.ad-in-content {
+  min-height: 250px;
+  margin: var(--space-xl) 0;
+  width: 100%;
+}
+
+/* Sidebar ad containers */
+.ad-sidebar {
+  min-height: 250px;
+  margin-bottom: var(--space-lg);
+}
+
+/* Ad placeholder text - hide by default, only show when ads are configured */
+.ad-placeholder {
+  color: var(--color-textMuted);
+  font-size: var(--font-size-sm);
+  text-align: center;
+  display: none;
+}
+
+/* Mobile: hide all ad containers to prevent blank space */
+/* Requirements: 8.3 - hide ads on mobile to maintain content focus */
+@media (max-width: 767px) {
+  .ad-sidebar {
+    display: none;
+  }
+  
+  .ad-sidebar-section {
+    display: none;
+  }
+  
+  .ad-above-fold {
+    display: none;
+  }
+  
+  .ad-header-section {
+    display: none;
+  }
+  
+  .ad-in-content {
+    display: none;
+  }
+  
+  .ad-in-content-section {
+    display: none;
+  }
+  
+  .ad-footer-section {
+    display: none;
+  }
+}
+
+/* Sponsored Post Indicator */
+/* Requirements: 8.4 - distinct styling for sponsored content */
+.sponsored-indicator {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  padding: var(--space-xs) var(--space-sm);
+  background-color: var(--color-backgroundAlt);
+  border: 1px solid var(--color-textMuted);
+  border-radius: var(--radius-sm);
+  font-size: var(--font-size-xs);
+  font-weight: 500;
+  color: var(--color-textMuted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.sponsored-indicator::before {
+  content: '';
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  background-color: var(--color-secondary);
+  border-radius: var(--radius-full);
+}
+
+/* Sponsored post article styling */
+.blog-post.sponsored {
+  border: 2px solid var(--color-backgroundAlt);
+  border-radius: var(--radius-lg);
+  padding: var(--space-lg);
+}
+
+.blog-post.sponsored .article-header {
+  position: relative;
+}
+
+.blog-post.sponsored .sponsored-indicator {
+  position: absolute;
+  top: 0;
+  right: 0;
+}
+
+/* Responsive ad sizes */
+@media (min-width: 768px) {
+  .ad-above-fold,
+  .ad-header-section .ad-container {
+    min-height: 90px;
+  }
+  
+  .ad-in-content,
+  .ad-in-content-section .ad-container {
+    min-height: 280px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .ad-above-fold,
+  .ad-header-section .ad-container {
+    min-height: 90px;
+  }
+  
+  .ad-in-content,
+  .ad-in-content-section .ad-container {
+    min-height: 280px;
+  }
+  
+  .ad-sidebar,
+  .ad-sidebar-section .ad-container {
+    min-height: 250px;
+  }
+}
+
+/* Performance Optimization Styles */
+/* Requirements: 2.4 - lazy loading, 2.7 - reduced data mode */
+
+/* Lazy loaded images - ensure smooth loading */
+img[loading="lazy"] {
+  opacity: 1;
+  transition: opacity var(--transition-normal);
+}
+
+/* Lazy loaded iframes */
+iframe[loading="lazy"] {
+  background-color: var(--color-backgroundAlt);
+}
+
+/* Video embed containers with aspect ratio */
+.video-embed {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  background-color: var(--color-backgroundAlt);
+}
+
+.video-embed.aspect-ratio-16-9 {
+  padding-bottom: 56.25%; /* 16:9 aspect ratio */
+}
+
+.video-embed.aspect-ratio-4-3 {
+  padding-bottom: 75%; /* 4:3 aspect ratio */
+}
+
+.video-embed.aspect-ratio-1-1 {
+  padding-bottom: 100%; /* 1:1 aspect ratio */
+}
+
+.video-iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border: none;
+}
+
+/* Reduced Data Mode Support */
+/* Requirements: 2.7 - disable non-essential decorative images and effects */
+@media (prefers-reduced-data: reduce) {
+  /* Hide decorative images */
+  .decorative-image,
+  .hero-background-image,
+  .pattern-overlay,
+  [aria-hidden="true"] img {
+    display: none !important;
+  }
+  
+  /* Disable background images */
+  .hero-section,
+  .featured-guide-card,
+  .trust-indicators-section {
+    background-image: none !important;
+  }
+  
+  /* Simplify gradients to solid colors */
+  .hero-section {
+    background: var(--color-primary) !important;
+  }
+  
+  .hero-highlight {
+    background: none !important;
+    -webkit-background-clip: unset !important;
+    -webkit-text-fill-color: var(--color-secondary) !important;
+    background-clip: unset !important;
+    color: var(--color-secondary) !important;
+  }
+  
+  /* Disable transitions and animations */
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+  
+  /* Hide non-essential icons */
+  .guide-card-icon,
+  .trust-indicator-icon {
+    display: none !important;
+  }
+  
+  /* Reduce shadow complexity */
+  .featured-guide-card,
+  .latest-post-card,
+  .widget-wrapper {
+    box-shadow: none !important;
+    border: 1px solid var(--color-backgroundAlt) !important;
+  }
+  
+  /* Hide video embeds, show placeholder */
+  .video-embed iframe {
+    display: none !important;
+  }
+  
+  .video-embed::after {
+    content: 'Video content hidden to save data';
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: var(--color-backgroundAlt);
+    color: var(--color-textMuted);
+    font-size: var(--font-size-sm);
+    padding: var(--space-md);
+    text-align: center;
+  }
+}
+
+/* Fallback for browsers that don't support prefers-reduced-data */
+/* Users can add .reduced-data class to html element manually */
+html.reduced-data .decorative-image,
+html.reduced-data .hero-background-image,
+html.reduced-data .pattern-overlay,
+html.reduced-data [aria-hidden="true"] img {
+  display: none !important;
+}
+
+html.reduced-data .hero-section,
+html.reduced-data .featured-guide-card,
+html.reduced-data .trust-indicators-section {
+  background-image: none !important;
+}
+
+html.reduced-data .hero-section {
+  background: var(--color-primary) !important;
+}
+
+html.reduced-data *,
+html.reduced-data *::before,
+html.reduced-data *::after {
+  transition: none !important;
+  animation: none !important;
+}
+
+/* Comment System Styles */
+/* Requirements: 7.6 - SEO-friendly Blogger comment system integration */
+
+.comments-section {
+  margin-top: var(--space-2xl);
+  padding-top: var(--space-xl);
+  border-top: 1px solid var(--color-backgroundAlt);
+}
+
+.comments-header {
+  margin-bottom: var(--space-lg);
+}
+
+.comments-title {
+  font-family: var(--font-heading), sans-serif;
+  font-size: var(--font-size-2xl);
+  font-weight: 600;
+  color: var(--color-text);
+  margin: 0;
+}
+
+.comments-count {
+  color: var(--color-primary);
+}
+
+/* Comment List */
+.comments-list {
+  margin-bottom: var(--space-xl);
+}
+
+/* Individual Comment Item */
+.comment-item {
+  padding: var(--space-lg);
+  margin-bottom: var(--space-md);
+  background-color: var(--color-background);
+  border: 1px solid var(--color-backgroundAlt);
+  border-radius: var(--radius-lg);
+}
+
+.comment-item:last-child {
+  margin-bottom: 0;
+}
+
+.comment-header {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-md);
+  margin-bottom: var(--space-md);
+}
+
+.comment-avatar {
+  flex-shrink: 0;
+}
+
+.comment-avatar-image {
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-full);
+  object-fit: cover;
+  background-color: var(--color-backgroundAlt);
+}
+
+.comment-meta {
+  flex: 1;
+  min-width: 0;
+}
+
+.comment-author {
+  display: block;
+  font-weight: 600;
+  color: var(--color-text);
+  margin-bottom: var(--space-xs);
+}
+
+.comment-author-link {
+  color: var(--color-primary);
+  text-decoration: none;
+  transition: color var(--transition-fast);
+}
+
+.comment-author-link:hover,
+.comment-author-link:focus {
+  color: var(--color-linkHover);
+  text-decoration: underline;
+}
+
+.comment-date {
+  display: block;
+  font-size: var(--font-size-sm);
+  color: var(--color-textMuted);
+}
+
+.comment-body {
+  color: var(--color-text);
+  line-height: var(--line-height-relaxed);
+  margin-bottom: var(--space-md);
+}
+
+.comment-body p {
+  margin-bottom: var(--space-sm);
+}
+
+.comment-body p:last-child {
+  margin-bottom: 0;
+}
+
+.comment-body a {
+  color: var(--color-link);
+  text-decoration: underline;
+}
+
+.comment-body a:hover,
+.comment-body a:focus {
+  color: var(--color-linkHover);
+}
+
+.comment-footer {
+  padding-top: var(--space-sm);
+  border-top: 1px solid var(--color-backgroundAlt);
+}
+
+.comment-permalink {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  padding: var(--space-xs) var(--space-sm);
+  font-size: var(--font-size-sm);
+  color: var(--color-textMuted);
+  text-decoration: none;
+  border-radius: var(--radius-md);
+  transition: color var(--transition-fast), background-color var(--transition-fast);
+}
+
+.comment-permalink:hover,
+.comment-permalink:focus {
+  color: var(--color-primary);
+  background-color: var(--color-backgroundAlt);
+}
+
+/* No Comments Message */
+.no-comments-message {
+  padding: var(--space-lg);
+  text-align: center;
+  color: var(--color-textMuted);
+  background-color: var(--color-backgroundAlt);
+  border-radius: var(--radius-lg);
+  margin-bottom: var(--space-xl);
+}
+
+/* Comment Form */
+.comment-form-container {
+  padding: var(--space-lg);
+  background-color: var(--color-backgroundAlt);
+  border-radius: var(--radius-lg);
+}
+
+.comment-form-title {
+  font-family: var(--font-heading), sans-serif;
+  font-size: var(--font-size-xl);
+  font-weight: 600;
+  color: var(--color-text);
+  margin: 0 0 var(--space-sm) 0;
+}
+
+.comment-form-description {
+  font-size: var(--font-size-sm);
+  color: var(--color-textMuted);
+  margin: 0 0 var(--space-lg) 0;
+}
+
+.comment-form-wrapper {
+  background-color: var(--color-background);
+  border-radius: var(--radius-md);
+  padding: var(--space-md);
+}
+
+/* Blogger native comment form styling */
+.comment-form-wrapper textarea {
+  width: 100%;
+  min-height: 120px;
+  padding: var(--space-md);
+  border: 1px solid var(--color-backgroundAlt);
+  border-radius: var(--radius-md);
+  font-family: var(--font-body), sans-serif;
+  font-size: var(--font-size-base);
+  color: var(--color-text);
+  background-color: var(--color-background);
+  resize: vertical;
+}
+
+.comment-form-wrapper textarea:focus {
+  border-color: var(--color-primary);
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.comment-form-wrapper input[type="text"],
+.comment-form-wrapper input[type="email"],
+.comment-form-wrapper input[type="url"] {
+  width: 100%;
+  min-height: 48px;
+  padding: var(--space-sm) var(--space-md);
+  margin-bottom: var(--space-md);
+  border: 1px solid var(--color-backgroundAlt);
+  border-radius: var(--radius-md);
+  font-family: var(--font-body), sans-serif;
+  font-size: var(--font-size-base);
+  color: var(--color-text);
+  background-color: var(--color-background);
+}
+
+.comment-form-wrapper input[type="text"]:focus,
+.comment-form-wrapper input[type="email"]:focus,
+.comment-form-wrapper input[type="url"]:focus {
+  border-color: var(--color-primary);
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.comment-form-wrapper button[type="submit"],
+.comment-form-wrapper input[type="submit"] {
+  min-height: 48px;
+  min-width: 48px;
+  padding: var(--space-sm) var(--space-lg);
+  background-color: var(--color-primary);
+  color: #ffffff;
+  border: none;
+  border-radius: var(--radius-md);
+  font-family: var(--font-body), sans-serif;
+  font-size: var(--font-size-base);
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color var(--transition-fast);
+}
+
+.comment-form-wrapper button[type="submit"]:hover,
+.comment-form-wrapper input[type="submit"]:hover {
+  background-color: var(--color-linkHover);
+}
+
+.comment-form-wrapper button[type="submit"]:focus,
+.comment-form-wrapper input[type="submit"]:focus {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* Responsive adjustments */
+@media (max-width: 767px) {
+  .comment-header {
+    flex-direction: column;
+    gap: var(--space-sm);
+  }
+  
+  .comment-avatar-image {
+    width: 40px;
+    height: 40px;
+  }
+  
+  .comment-item {
+    padding: var(--space-md);
+  }
+  
+  .comment-form-container {
+    padding: var(--space-md);
+  }
+}
+
+/* Error Page and No Posts Styles */
+
+/* No Posts Container */
+.no-posts-container {
+  text-align: center;
+  padding: var(--space-3xl) var(--space-lg);
+  background-color: var(--color-backgroundAlt);
+  border-radius: var(--radius-lg);
+  margin: var(--space-xl) 0;
+}
+
+.no-posts-icon {
+  font-size: 4rem;
+  margin-bottom: var(--space-lg);
+}
+
+.no-posts-title {
+  font-family: var(--font-heading), sans-serif;
+  font-size: var(--font-size-2xl);
+  font-weight: 600;
+  color: var(--color-text);
+  margin: 0 0 var(--space-md) 0;
+}
+
+.no-posts-message {
+  font-size: var(--font-size-lg);
+  color: var(--color-textMuted);
+  max-width: 500px;
+  margin: 0 auto var(--space-xl) auto;
+  line-height: var(--line-height-relaxed);
+}
+
+.no-posts-cta {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  align-items: center;
+}
+
+@media (min-width: 768px) {
+  .no-posts-cta {
+    flex-direction: row;
+    justify-content: center;
+  }
+}
+
+/* 404 Error Page */
+.error-page {
+  text-align: center;
+  padding: var(--space-3xl) var(--space-lg);
+  min-height: 60vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.error-icon {
+  font-size: 5rem;
+  margin-bottom: var(--space-lg);
+}
+
+.error-title {
+  font-family: var(--font-heading), sans-serif;
+  font-size: var(--font-size-4xl);
+  font-weight: 700;
+  color: var(--color-text);
+  margin: 0 0 var(--space-md) 0;
+}
+
+.error-message {
+  font-size: var(--font-size-lg);
+  color: var(--color-textMuted);
+  max-width: 500px;
+  margin: 0 auto var(--space-xl) auto;
+  line-height: var(--line-height-relaxed);
+}
+
+.error-suggestions {
+  background-color: var(--color-backgroundAlt);
+  border-radius: var(--radius-lg);
+  padding: var(--space-xl);
+  max-width: 400px;
+  width: 100%;
+}
+
+.suggestions-title {
+  font-family: var(--font-heading), sans-serif;
+  font-size: var(--font-size-lg);
+  font-weight: 600;
+  color: var(--color-text);
+  margin: 0 0 var(--space-md) 0;
+}
+
+.suggestions-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  text-align: left;
+}
+
+.suggestions-list li {
+  margin-bottom: var(--space-sm);
+}
+
+.suggestions-list a {
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+  padding: var(--space-sm) var(--space-md);
+  color: var(--color-link);
+  border-radius: var(--radius-md);
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+
+.suggestions-list a:hover,
+.suggestions-list a:focus {
+  background-color: var(--color-background);
+  color: var(--color-primary);
+}
+
+.suggestions-list a::before {
+  content: '→';
+  margin-right: var(--space-sm);
+  color: var(--color-primary);
+}
+
+/* Enhanced Blog Post Styles */
+
+.blog-post {
+  background-color: var(--color-background);
+  border: 1px solid var(--color-backgroundAlt);
+  border-radius: var(--radius-lg);
+  padding: var(--space-xl);
+  margin-bottom: var(--space-xl);
+  box-shadow: var(--shadow-sm);
+}
+
+.blog-post:hover {
+  box-shadow: var(--shadow-md);
+}
+
+.article-header {
+  margin-bottom: var(--space-xl);
+  padding-bottom: var(--space-lg);
+  border-bottom: 1px solid var(--color-backgroundAlt);
+}
+
+.post-title {
+  font-family: var(--font-heading), sans-serif;
+  font-size: var(--font-size-3xl);
+  font-weight: 700;
+  color: var(--color-text);
+  line-height: var(--line-height-tight);
+  margin: 0 0 var(--space-md) 0;
+}
+
+.post-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+  font-size: var(--font-size-sm);
+  color: var(--color-textMuted);
+}
+
+.post-meta > span {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+}
+
+.meta-label {
+  color: var(--color-textMuted);
+}
+
+.author-link {
+  color: var(--color-primary);
+  font-weight: 500;
+}
+
+.author-link:hover {
+  text-decoration: underline;
+}
+
+.post-updated {
+  color: var(--color-secondary);
+}
+
+.post-labels {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+}
+
+.label-link {
+  display: inline-flex;
+  align-items: center;
+  padding: var(--space-xs) var(--space-sm);
+  background-color: var(--color-backgroundAlt);
+  color: var(--color-text);
+  border-radius: var(--radius-sm);
+  font-size: var(--font-size-xs);
+  font-weight: 500;
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+
+.label-link:hover {
+  background-color: var(--color-primary);
+  color: #ffffff;
+}
+
+/* Post Content */
+.post-content {
+  margin-bottom: var(--space-xl);
+}
+
+.post-body {
+  font-size: var(--font-size-base);
+  line-height: var(--line-height-relaxed);
+  color: var(--color-text);
+}
+
+.post-body h2 {
+  font-size: var(--font-size-2xl);
+  margin-top: var(--space-xl);
+  margin-bottom: var(--space-md);
+  color: var(--color-text);
+}
+
+.post-body h3 {
+  font-size: var(--font-size-xl);
+  margin-top: var(--space-lg);
+  margin-bottom: var(--space-sm);
+  color: var(--color-text);
+}
+
+.post-body p {
+  margin-bottom: var(--space-md);
+}
+
+.post-body ul,
+.post-body ol {
+  margin-bottom: var(--space-md);
+  padding-left: var(--space-xl);
+}
+
+.post-body ul {
+  list-style-type: disc;
+}
+
+.post-body ol {
+  list-style-type: decimal;
+}
+
+.post-body li {
+  margin-bottom: var(--space-xs);
+}
+
+.post-body img {
+  max-width: 100%;
+  height: auto;
+  border-radius: var(--radius-md);
+  margin: var(--space-lg) auto;
+  display: block;
+}
+
+/* Center images that have inline styles from Blogger editor */
+.post-body .separator,
+.post-body div[style*="text-align: center"],
+.post-body div[style*="text-align:center"] {
+  text-align: center !important;
+  display: block;
+  margin: var(--space-lg) auto;
+}
+
+.post-body .separator img,
+.post-body .separator a {
+  display: inline-block;
+  margin: 0 auto;
+}
+
+/* Handle Blogger's tr-caption-container */
+.post-body .tr-caption-container {
+  margin: var(--space-lg) auto;
+  text-align: center;
+}
+
+.post-body .tr-caption-container img {
+  margin: 0 auto var(--space-sm) auto;
+}
+
+.post-body .tr-caption {
+  font-size: var(--font-size-sm);
+  color: var(--color-textMuted);
+  text-align: center;
+}
+
+.post-body blockquote {
+  border-left: 4px solid var(--color-primary);
+  padding-left: var(--space-lg);
+  margin: var(--space-lg) 0;
+  font-style: italic;
+  color: var(--color-textMuted);
+}
+
+.post-body code {
+  background-color: var(--color-backgroundAlt);
+  padding: var(--space-xs) var(--space-sm);
+  border-radius: var(--radius-sm);
+  font-family: 'Fira Code', monospace;
+  font-size: var(--font-size-sm);
+}
+
+.post-body pre {
+  background-color: var(--color-backgroundAlt);
+  padding: var(--space-lg);
+  border-radius: var(--radius-md);
+  overflow-x: auto;
+  margin: var(--space-lg) 0;
+}
+
+.post-body pre code {
+  background: none;
+  padding: 0;
+}
+
+/* Post Footer */
+.post-footer {
+  padding-top: var(--space-lg);
+  border-top: 1px solid var(--color-backgroundAlt);
+}
+
+.post-share {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+}
+
+.share-label {
+  font-weight: 500;
+  color: var(--color-text);
+}
+
+/* Responsive adjustments */
+@media (max-width: 767px) {
+  .blog-post {
+    padding: var(--space-lg);
+    margin-bottom: var(--space-lg);
+  }
+  
+  .post-title {
+    font-size: var(--font-size-2xl);
+  }
+  
+  .post-meta {
+    flex-direction: column;
+    gap: var(--space-sm);
+  }
+}
+
+/* Breadcrumb Navigation */
+.breadcrumb-nav {
+  margin-bottom: var(--space-lg);
+  padding: var(--space-sm) 0;
+}
+
+.breadcrumb-list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-xs);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-size: var(--font-size-sm);
+}
+
+.breadcrumb-item {
+  display: flex;
+  align-items: center;
+}
+
+.breadcrumb-item:not(:last-child)::after {
+  content: '/';
+  margin-left: var(--space-xs);
+  color: var(--color-textMuted);
+}
+
+.breadcrumb-item a {
+  color: var(--color-link);
+  padding: var(--space-xs);
+  border-radius: var(--radius-sm);
+  transition: color var(--transition-fast), background-color var(--transition-fast);
+}
+
+.breadcrumb-item a:hover,
+.breadcrumb-item a:focus {
+  color: var(--color-primary);
+  background-color: var(--color-backgroundAlt);
+}
+
+.breadcrumb-item.active {
+  color: var(--color-textMuted);
+}
+
+/* ============================================
+   LAYOUT FLEXIBILITY STYLES
+   Requirements: 1.2, 4.3, 7.2, 7.3, 8.1, 8.2, 8.3
+   ============================================ */
+
+/* ============================================
+   CSS CUSTOM PROPERTIES FOR LAYOUT VARIABLES
+   Requirements: 8.1, 8.2, 8.3
+   ============================================ */
+
+:root {
+  /* Layout control variables - mapped from Blogger theme variables */
+  --layout-sidebar-position: $(layout.sidebarPosition);
+  --layout-content-width: $(layout.contentWidth);
+  --layout-show-hero: $(layout.showHero);
+  --layout-show-featured: $(layout.showFeatured);
+  --layout-show-stats: $(layout.showStats);
+  --layout-show-sidebar: $(layout.showSidebar);
+  
+  /* Content width values */
+  --content-width-normal: 1280px;
+  --content-width-wide: 1440px;
+  --content-width-full: 100%;
+}
+
+/* ============================================
+   SECTION COLLAPSING - Empty sections hide gracefully
+   Requirements: 1.2 - Sections collapse when empty
+   ============================================ */
+
+/* Homepage widget sections collapse when empty */
+.hero-section:empty,
+.featured-section:empty,
+.stats-section:empty,
+.latest-posts-section:empty {
+  display: none !important;
+}
+
+/* Footer column sections collapse when empty */
+.footer-column-section:empty,
+.footer-col-1:empty,
+.footer-col-2:empty,
+.footer-col-3:empty,
+.footer-col-4:empty {
+  display: none !important;
+}
+
+/* Footer credits section collapses when empty */
+.footer-credits-section:empty,
+.footer-credits:empty {
+  display: none !important;
+}
+
+/* Lead generation sections collapse when empty */
+/* Requirements: 9.1, 9.2 - Optional lead generation components */
+.sticky-actions-section:empty,
+.floating-whatsapp-section:empty,
+.sticky-cta-section:empty,
+.whatsapp-section:empty,
+.lead-gen-section:empty,
+.lead-generation-components:empty {
+  display: none !important;
+}
+
+/* Hide sticky CTA container when no links are configured */
+.sticky-actions-section:has(.sticky-cta-container:empty),
+.sticky-actions-section:not(:has(.sticky-cta-container)) {
+  display: none !important;
+}
+
+/* Hide WhatsApp section when no links are configured */
+.floating-whatsapp-section:has(.whatsapp-button:empty),
+.floating-whatsapp-section:not(:has(.whatsapp-button)) {
+  display: none !important;
+}
+
+/* Ad sections collapse when empty - no reserved space */
+.ad-section:empty,
+.ad-header-section:empty,
+.ad-sidebar-section:empty,
+.ad-footer-section:empty,
+.ad-in-content-section:empty {
+  display: none !important;
+  min-height: 0 !important;
+}
+
+/* Custom SEO section in head - collapses when empty */
+.custom-seo-section:empty {
+  display: none !important;
+}
+
+/* Generic widget section collapse */
+[class*="-section"]:empty {
+  display: none;
+}
+
+/* Sections with only empty widgets also collapse */
+.hero-section:has(> :only-child:empty),
+.featured-section:has(> :only-child:empty),
+.stats-section:has(> :only-child:empty),
+.footer-column-section:has(> :only-child:empty) {
+  display: none !important;
+}
+
+/* ============================================
+   SIDEBAR POSITION VARIATIONS
+   Requirements: 4.3, 7.2, 7.3, 8.3
+   ============================================ */
+
+/* Default: Sidebar on right (already in base styles) */
+
+/* Sidebar on left */
+.layout.sidebar-left {
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 1024px) {
+  .layout.sidebar-left {
+    grid-template-columns: 300px 1fr;
+  }
+  
+  .layout.sidebar-left .sidebar {
+    order: -1;
+  }
+  
+  .layout.sidebar-left .main-content {
+    order: 1;
+  }
+}
+
+@media (min-width: 1280px) {
+  .layout.sidebar-left {
+    grid-template-columns: 320px 1fr;
+  }
+}
+
+/* No sidebar - full width content */
+.layout.sidebar-none,
+.layout.no-sidebar {
+  grid-template-columns: 1fr !important;
+}
+
+.layout.sidebar-none .sidebar,
+.layout.no-sidebar .sidebar {
+  display: none !important;
+}
+
+/* Sidebar hidden when empty - expand main content */
+.layout:has(.sidebar:empty),
+.layout:has(.sidebar-widgets:empty) {
+  grid-template-columns: 1fr !important;
+}
+
+.sidebar:empty,
+.sidebar:has(.sidebar-widgets:empty) {
+  display: none !important;
+}
+
+/* ============================================
+   CONTENT WIDTH VARIATIONS
+   Requirements: 7.2, 7.3, 8.3
+   ============================================ */
+
+/* Normal width (default) */
+.container {
+  max-width: var(--content-width-normal);
+}
+
+/* Wide content width */
+.content-wide .container,
+.layout.content-wide .container {
+  max-width: var(--content-width-wide);
+}
+
+/* Full width content */
+.content-full .container,
+.layout.content-full .container {
+  max-width: var(--content-width-full);
+  padding-left: var(--space-lg);
+  padding-right: var(--space-lg);
+}
+
+/* Content width classes for main content area */
+.main-content.content-normal {
+  max-width: 800px;
+}
+
+.main-content.content-wide {
+  max-width: 1000px;
+}
+
+.main-content.content-full {
+  max-width: 100%;
+}
+
+/* Responsive content width adjustments */
+@media (min-width: 768px) {
+  .content-wide .container,
+  .layout.content-wide .container {
+    padding-left: var(--space-xl);
+    padding-right: var(--space-xl);
+  }
+}
+
+@media (min-width: 1024px) {
+  .content-full .container,
+  .layout.content-full .container {
+    padding-left: var(--space-2xl);
+    padding-right: var(--space-2xl);
+  }
+}
+
+/* ============================================
+   RESPONSIVE LAYOUT ADJUSTMENTS
+   Requirements: 7.1, 7.2, 7.3
+   ============================================ */
+
+/* Mobile: Always single column regardless of sidebar position */
+@media (max-width: 767px) {
+  .layout,
+  .layout.sidebar-left,
+  .layout.sidebar-right {
+    grid-template-columns: 1fr !important;
+  }
+  
+  .sidebar {
+    order: 2;
+  }
+  
+  .main-content {
+    order: 1;
+  }
+}
+
+/* Tablet: Adapt layout with appropriate content scaling */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .layout {
+    grid-template-columns: 1fr;
+    gap: var(--space-xl);
+  }
+  
+  .sidebar {
+    display: block;
+    max-width: 100%;
+  }
+}
+
+/* Desktop: Multi-column layout with sidebar */
+@media (min-width: 1024px) {
+  /* Default sidebar right */
+  .layout:not(.sidebar-left):not(.sidebar-none):not(.no-sidebar) {
+    grid-template-columns: 1fr 300px;
+  }
+  
+  /* Sidebar left */
+  .layout.sidebar-left {
+    grid-template-columns: 300px 1fr;
+  }
+}
+
+/* Wide screens */
+@media (min-width: 1280px) {
+  .layout:not(.sidebar-left):not(.sidebar-none):not(.no-sidebar) {
+    grid-template-columns: 1fr 320px;
+  }
+  
+  .layout.sidebar-left {
+    grid-template-columns: 320px 1fr;
+  }
+}
+
+/* ============================================
+   RESPONSIVE FOOTER COLUMNS
+   Requirements: 2.4, 7.1, 7.2, 7.3
+   ============================================ */
+
+/* Footer columns wrapper - responsive grid */
+.footer-columns-wrapper {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-lg);
+  margin-bottom: var(--space-xl);
+}
+
+/* Individual footer column sections */
+.footer-column-section,
+.footer-col-1,
+.footer-col-2,
+.footer-col-3,
+.footer-col-4 {
+  min-width: 0;
+  overflow: hidden;
+}
+
+/* Hide empty footer columns */
+.footer-column-section:empty,
+.footer-col-1:empty,
+.footer-col-2:empty,
+.footer-col-3:empty,
+.footer-col-4:empty {
+  display: none;
+}
+
+/* Mobile: Single column stacked layout */
+@media (max-width: 767px) {
+  .footer-columns-wrapper {
+    grid-template-columns: 1fr;
+    gap: var(--space-lg);
+  }
+  
+  .footer-column-section,
+  .footer-col-1,
+  .footer-col-2,
+  .footer-col-3,
+  .footer-col-4 {
+    width: 100%;
+  }
+  
+  /* Stack footer credits below columns on mobile */
+  .footer-credits-section {
+    margin-top: var(--space-lg);
+    padding-top: var(--space-lg);
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+  }
+}
+
+/* Tablet: 2 columns */
+@media (min-width: 768px) {
+  .footer-columns-wrapper {
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-xl);
+  }
+}
+
+/* Desktop: 4 columns */
+@media (min-width: 1024px) {
+  .footer-columns-wrapper {
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--space-xl);
+  }
+}
+
+/* Wide screens: Maintain 4 columns with more spacing */
+@media (min-width: 1280px) {
+  .footer-columns-wrapper {
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--space-2xl);
+  }
+}
+
+/* Footer column content styling */
+.footer-column-section .widget-wrapper,
+.footer-col-1 .widget-wrapper,
+.footer-col-2 .widget-wrapper,
+.footer-col-3 .widget-wrapper,
+.footer-col-4 .widget-wrapper {
+  background: transparent;
+  border: none;
+  padding: 0;
+  margin-bottom: var(--space-md);
+}
+
+/* Footer column titles */
+.footer-column-section .widget-title,
+.footer-col-1 .widget-title,
+.footer-col-2 .widget-title,
+.footer-col-3 .widget-title,
+.footer-col-4 .widget-title {
+  color: #ffffff;
+  font-size: var(--font-size-base);
+  font-weight: 600;
+  margin-bottom: var(--space-md);
+  padding-bottom: var(--space-xs);
+  border-bottom: 2px solid var(--color-secondary);
+}
+
+/* Footer column links */
+.footer-column-section a,
+.footer-col-1 a,
+.footer-col-2 a,
+.footer-col-3 a,
+.footer-col-4 a {
+  color: rgba(255, 255, 255, 0.85);
+  transition: color var(--transition-fast);
+}
+
+.footer-column-section a:hover,
+.footer-column-section a:focus,
+.footer-col-1 a:hover,
+.footer-col-1 a:focus,
+.footer-col-2 a:hover,
+.footer-col-2 a:focus,
+.footer-col-3 a:hover,
+.footer-col-3 a:focus,
+.footer-col-4 a:hover,
+.footer-col-4 a:focus {
+  color: #ffffff;
+  text-decoration: underline;
+}
+
+/* Footer credits responsive styling */
+.footer-credits-section {
+  text-align: center;
+  padding: var(--space-md) 0;
+}
+
+.footer-credits {
+  font-size: var(--font-size-sm);
+  color: rgba(255, 255, 255, 0.8);
+}
+
+/* Ensure footer columns don't overflow on any screen */
+.footer-columns-wrapper,
+.footer-column-section,
+.footer-col-1,
+.footer-col-2,
+.footer-col-3,
+.footer-col-4 {
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+/* Homepage Styles */
+/* Requirements: 1.1, 1.2, 1.3, 1.4, 1.5 - Modular homepage with collapsible sections */
+
+/* ============================================
+   SECTION COLLAPSING - Empty sections hide gracefully
+   Requirements: 1.2 - Sections collapse when empty
+   ============================================ */
+
+/* Widget sections collapse when empty via :empty selector */
+.hero-section:empty,
+.featured-section:empty,
+.stats-section:empty,
+.latest-posts-section:empty {
+  display: none;
+}
+
+/* Also hide sections that only contain empty widgets (no visible content) */
+.hero-section:has(> :only-child:empty),
+.featured-section:has(> :only-child:empty),
+.stats-section:has(> :only-child:empty) {
+  display: none;
+}
+
+/* Homepage wrapper - prevent overflow */
+.homepage {
+  overflow-x: hidden;
+  width: 100%;
+}
+
+/* ============================================
+   HERO SECTION
+   Requirements: 1.1 - Hero area widget section
+   ============================================ */
+
+/* Hero section wrapper (b:section) */
+.hero-section {
+  width: 100%;
+}
+
+/* Hero content wrapper inside widget */
+.hero-wrapper {
+  background: linear-gradient(135deg, var(--color-primary) 0%, #2d4a7c 100%);
+  color: #ffffff;
+  padding: var(--space-xl) var(--space-md);
+  text-align: center;
+  overflow: hidden;
+  width: 100%;
+}
+
+.hero-content {
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 0 var(--space-sm);
+}
+
+.hero-title {
+  font-size: var(--font-size-xl);
+  font-weight: 700;
+  line-height: var(--line-height-tight);
+  margin-bottom: var(--space-md);
+  color: #ffffff;
+  word-break: break-word;
+}
+
+.hero-highlight {
+  color: var(--color-secondary);
+  background: linear-gradient(120deg, #48bb78 0%, #38a169 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Tablet and up - larger hero */
+@media (min-width: 768px) {
+  .hero-section {
+    padding: var(--space-3xl) 0;
+  }
+  
+  .hero-content {
+    max-width: 800px;
+    padding: 0;
+  }
+  
+  .hero-title {
+    font-size: var(--font-size-3xl);
+    margin-bottom: var(--space-lg);
+  }
+}
+
+.hero-subtitle {
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height-relaxed);
+  margin-bottom: var(--space-lg);
+  color: rgba(255, 255, 255, 0.9);
+  padding: 0 var(--space-sm);
+}
+
+.hero-cta-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  align-items: center;
+  width: 100%;
+  padding: 0 var(--space-sm);
+}
+
+.hero-cta {
+  min-width: 160px;
+  width: 100%;
+  max-width: 250px;
+}
+
+.btn-lg {
+  padding: var(--space-sm) var(--space-lg);
+  font-size: var(--font-size-base);
+}
+
+/* Tablet and up */
+@media (min-width: 768px) {
+  .hero-wrapper {
+    padding: var(--space-3xl) 0 calc(var(--space-3xl) * 1.5);
+  }
+  
+  .hero-title {
+    font-size: var(--font-size-4xl);
+  }
+  
+  .hero-subtitle {
+    font-size: var(--font-size-lg);
+    padding: 0;
+  }
+  
+  .hero-cta-group {
+    flex-direction: row;
+    justify-content: center;
+    gap: var(--space-md);
+    padding: 0;
+  }
+  
+  .hero-cta {
+    width: auto;
+    min-width: 200px;
+  }
+  
+  .btn-lg {
+    padding: var(--space-md) var(--space-xl);
+    font-size: var(--font-size-lg);
+  }
+}
+
+/* ============================================
+   FEATURED SECTION
+   Requirements: 1.1 - Featured content widget section
+   ============================================ */
+
+/* Featured section wrapper (b:section) */
+.featured-section {
+  width: 100%;
+}
+
+/* Featured guides content inside widget */
+.featured-guides-section {
+  padding: var(--space-xl) var(--space-md);
+  background-color: var(--color-backgroundAlt);
+  overflow: hidden;
+}
+
+.section-title {
+  font-size: var(--font-size-xl);
+  font-weight: 700;
+  text-align: center;
+  margin-bottom: var(--space-xs);
+  color: var(--color-text);
+}
+
+.section-subtitle {
+  font-size: var(--font-size-sm);
+  text-align: center;
+  color: var(--color-textMuted);
+  margin-bottom: var(--space-lg);
+  max-width: 100%;
+  padding: 0 var(--space-sm);
+}
+
+@media (min-width: 768px) {
+  .featured-guides-section {
+    padding: var(--space-3xl) 0;
+  }
+  
+  .section-title {
+    font-size: var(--font-size-2xl);
+    margin-bottom: var(--space-sm);
+  }
+  
+  .section-subtitle {
+    font-size: var(--font-size-base);
+    margin-bottom: var(--space-xl);
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+    padding: 0;
+  }
+}
+
+.featured-guides-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-lg);
+}
+
+.featured-guide-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: var(--space-xl);
+  background-color: var(--color-background);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--transition-normal), box-shadow var(--transition-normal);
+  text-decoration: none;
+  color: var(--color-text);
+  min-height: 44px;
+}
+
+.featured-guide-card:hover,
+.featured-guide-card:focus {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+}
+
+.guide-card-icon {
+  font-size: 2.5rem;
+  margin-bottom: var(--space-md);
+}
+
+.guide-card-title {
+  font-size: var(--font-size-xl);
+  font-weight: 600;
+  margin-bottom: var(--space-sm);
+  color: var(--color-primary);
+}
+
+.guide-card-description {
+  font-size: var(--font-size-sm);
+  color: var(--color-textMuted);
+  line-height: var(--line-height-relaxed);
+  margin: 0;
+}
+
+/* Tablet: 2 columns */
+@media (min-width: 768px) {
+  .featured-guides-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Desktop: 4 columns */
+@media (min-width: 1024px) {
+  .featured-guides-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+/* ============================================
+   STATS/TRUST INDICATORS SECTION
+   Requirements: 1.1 - Stats/trust indicators widget section
+   ============================================ */
+
+/* Stats section wrapper (b:section) */
+.stats-section {
+  width: 100%;
+}
+
+/* Trust indicators content inside widget */
+.trust-indicators-section {
+  padding: var(--space-xl) 0;
+  background-color: var(--color-background);
+  border-top: 1px solid var(--color-backgroundAlt);
+  border-bottom: 1px solid var(--color-backgroundAlt);
+}
+
+.trust-indicators-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-md);
+  text-align: center;
+}
+
+.trust-indicator {
+  padding: var(--space-md);
+}
+
+.trust-indicator-icon {
+  font-size: 2rem;
+  margin-bottom: var(--space-sm);
+}
+
+.trust-indicator-value {
+  font-size: var(--font-size-2xl);
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
+.trust-indicator-label {
+  font-size: var(--font-size-sm);
+  color: var(--color-textMuted);
+}
+
+/* Desktop: 4 columns */
+@media (min-width: 768px) {
+  .trust-indicators-section {
+    padding: var(--space-2xl) 0;
+  }
+
+  .trust-indicators-grid {
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--space-lg);
+  }
+}
+
+/* ============================================
+   LATEST POSTS SECTION
+   Requirements: 1.1 - Latest posts widget section
+   ============================================ */
+
+/* Latest posts section is a b:section with class latest-posts-section */
+.latest-posts-section {
+  padding: var(--space-xl) 0;
+  background-color: var(--color-backgroundAlt);
+}
+
+@media (min-width: 768px) {
+  .latest-posts-section {
+    padding: var(--space-3xl) 0;
+  }
+}
+
+.latest-posts-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-xl);
+}
+
+.latest-post-card {
+  background-color: var(--color-background);
+  border: 1px solid var(--color-backgroundAlt);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  transition: box-shadow var(--transition-normal), transform var(--transition-normal);
+  box-shadow: var(--shadow-sm);
+}
+
+.latest-post-card:hover {
+  box-shadow: var(--shadow-lg);
+  transform: translateY(-4px);
+}
+
+.post-card-link {
+  display: flex;
+  flex-direction: row;
+  text-decoration: none;
+  color: inherit;
+  min-height: 120px;
+}
+
+.post-card-thumbnail {
+  flex-shrink: 0;
+  width: 140px;
+  min-height: 120px;
+  overflow: hidden;
+  background-color: var(--color-primary);
+  background-image: linear-gradient(135deg, var(--color-primary) 0%, #2d4a7c 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.post-card-thumbnail::before {
+  content: '📚';
+  font-size: 2.5rem;
+  opacity: 0.5;
+}
+
+.post-card-thumbnail:has(img)::before {
+  display: none;
+}
+
+.post-card-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--transition-normal);
+}
+
+.latest-post-card:hover .post-card-image {
+  transform: scale(1.05);
+}
+
+.post-card-content {
+  flex: 1;
+  padding: var(--space-lg);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.post-card-title {
+  font-size: var(--font-size-base);
+  font-weight: 600;
+  color: var(--color-text);
+  margin-bottom: var(--space-sm);
+  line-height: var(--line-height-tight);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.post-card-excerpt {
+  font-size: var(--font-size-sm);
+  color: var(--color-textMuted);
+  line-height: var(--line-height-relaxed);
+  margin-bottom: var(--space-sm);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.post-card-date {
+  font-size: var(--font-size-xs);
+  color: var(--color-textMuted);
+  margin-top: auto;
+}
+
+/* Tablet: 2 columns with vertical cards */
+@media (min-width: 768px) {
+  .latest-posts-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  .post-card-link {
+    flex-direction: column;
+    min-height: auto;
+  }
+  
+  .post-card-thumbnail {
+    width: 100%;
+    height: 180px;
+    min-height: 180px;
+  }
+  
+  .post-card-title {
+    font-size: var(--font-size-lg);
+    -webkit-line-clamp: 2;
+  }
+  
+  .post-card-excerpt {
+    -webkit-line-clamp: 3;
+  }
+}
+
+/* Desktop: 3 columns */
+@media (min-width: 1024px) {
+  .latest-posts-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  
+  .post-card-thumbnail {
+    height: 200px;
+    min-height: 200px;
+  }
+}
+
+/* Section Header */
+.section-header {
+  text-align: center;
+  margin-bottom: var(--space-xl);
+}
+
+/* No Articles Message */
+.no-articles-container {
+  text-align: center;
+  padding: var(--space-3xl) var(--space-lg);
+  background-color: var(--color-backgroundAlt);
+  border-radius: var(--radius-lg);
+}
+
+.no-articles-icon {
+  font-size: 3rem;
+  margin-bottom: var(--space-md);
+}
+
+.no-articles-title {
+  font-family: var(--font-heading), sans-serif;
+  font-size: var(--font-size-xl);
+  font-weight: 600;
+  color: var(--color-text);
+  margin: 0 0 var(--space-sm) 0;
+}
+
+.no-articles-message {
+  font-size: var(--font-size-base);
+  color: var(--color-textMuted);
+  max-width: 400px;
+  margin: 0 auto;
+  line-height: var(--line-height-relaxed);
+}
+
+/* Latest Posts Wrapper */
+.latest-posts-wrapper {
+  border: none;
+  background: transparent;
+}
+
+/* Search Results Page Styles */
+
+/* Search Results Header */
+.search-results-header {
+  background: linear-gradient(135deg, var(--color-primary) 0%, #2d4a7c 100%);
+  color: #ffffff;
+  padding: var(--space-2xl) 0;
+  text-align: center;
+}
+
+.search-header-content {
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.search-icon-large {
+  font-size: 3rem;
+  margin-bottom: var(--space-md);
+}
+
+.search-results-title {
+  font-size: var(--font-size-2xl);
+  font-weight: 700;
+  color: #ffffff;
+  margin: 0 0 var(--space-sm) 0;
+}
+
+.search-query {
+  color: var(--color-secondary);
+  font-style: italic;
+}
+
+.search-results-subtitle {
+  font-size: var(--font-size-base);
+  color: rgba(255, 255, 255, 0.8);
+  margin: 0;
+}
+
+/* Search Results Section */
+.search-results-section {
+  padding: var(--space-2xl) 0;
+  background-color: var(--color-backgroundAlt);
+  min-height: 50vh;
+}
+
+.search-results-wrapper {
+  border: none;
+  background: transparent;
+}
+
+/* Search Results Grid */
+.search-results-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-lg);
+}
+
+/* Search Result Card */
+.search-result-card {
+  background-color: var(--color-background);
+  border: 1px solid var(--color-backgroundAlt);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  transition: box-shadow var(--transition-normal), transform var(--transition-normal);
+  box-shadow: var(--shadow-sm);
+}
+
+.search-result-card:hover {
+  box-shadow: var(--shadow-lg);
+  transform: translateY(-2px);
+}
+
+.search-result-link {
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  color: inherit;
+}
+
+.search-result-thumbnail {
+  width: 100%;
+  height: 200px;
+  overflow: hidden;
+  background-color: var(--color-primary);
+  background-image: linear-gradient(135deg, var(--color-primary) 0%, #2d4a7c 100%);
+}
+
+.search-result-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--transition-normal);
+}
+
+.search-result-card:hover .search-result-image {
+  transform: scale(1.05);
+}
+
+.search-result-content {
+  padding: var(--space-lg);
+}
+
+.search-result-title {
+  font-size: var(--font-size-lg);
+  font-weight: 600;
+  color: var(--color-text);
+  margin: 0 0 var(--space-sm) 0;
+  line-height: var(--line-height-tight);
+}
+
+.search-result-excerpt {
+  font-size: var(--font-size-sm);
+  color: var(--color-textMuted);
+  line-height: var(--line-height-relaxed);
+  margin: 0 0 var(--space-md) 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.search-result-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-md);
+  font-size: var(--font-size-xs);
+  color: var(--color-textMuted);
+}
+
+.search-result-date {
+  color: var(--color-textMuted);
+}
+
+.search-result-labels {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+}
+
+.result-label {
+  display: inline-block;
+  padding: var(--space-xs) var(--space-sm);
+  background-color: var(--color-backgroundAlt);
+  border-radius: var(--radius-sm);
+  font-size: var(--font-size-xs);
+  color: var(--color-text);
+}
+
+/* No Search Results */
+.no-search-results {
+  text-align: center;
+  padding: var(--space-3xl) var(--space-lg);
+  background-color: var(--color-background);
+  border-radius: var(--radius-lg);
+}
+
+.no-results-icon {
+  font-size: 4rem;
+  margin-bottom: var(--space-lg);
+}
+
+.no-results-title {
+  font-family: var(--font-heading), sans-serif;
+  font-size: var(--font-size-2xl);
+  font-weight: 600;
+  color: var(--color-text);
+  margin: 0 0 var(--space-md) 0;
+}
+
+.no-results-message {
+  font-size: var(--font-size-base);
+  color: var(--color-textMuted);
+  max-width: 500px;
+  margin: 0 auto var(--space-xl) auto;
+  line-height: var(--line-height-relaxed);
+}
+
+.no-results-suggestions {
+  padding-top: var(--space-lg);
+  border-top: 1px solid var(--color-backgroundAlt);
+}
+
+.no-results-suggestions .suggestions-title {
+  font-size: var(--font-size-base);
+  font-weight: 600;
+  color: var(--color-text);
+  margin: 0 0 var(--space-md) 0;
+}
+
+.suggestion-tags {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-sm);
+}
+
+.suggestion-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: var(--space-sm) var(--space-md);
+  background-color: var(--color-primary);
+  color: #ffffff;
+  border-radius: var(--radius-full);
+  font-size: var(--font-size-sm);
+  font-weight: 500;
+  text-decoration: none;
+  transition: background-color var(--transition-fast), transform var(--transition-fast);
+}
+
+.suggestion-tag:hover {
+  background-color: var(--color-linkHover);
+  transform: translateY(-2px);
+}
+
+/* Tablet: 2 columns */
+@media (min-width: 768px) {
+  .search-results-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  .search-results-title {
+    font-size: var(--font-size-3xl);
+  }
+}
+
+/* Desktop: 3 columns */
+@media (min-width: 1024px) {
+  .search-results-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* Highlight Box Components */
+/* Requirements: 4.4 - styled highlight boxes for educational content */
+
+.highlight-box {
+  border-radius: var(--radius-lg);
+  padding: var(--space-lg);
+  margin-bottom: var(--space-lg);
+  border-left: 4px solid;
+}
+
+.highlight-box__header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-md);
+}
+
+.highlight-box__icon {
+  font-size: var(--font-size-xl);
+  line-height: 1;
+}
+
+.highlight-box__title {
+  font-size: var(--font-size-lg);
+  font-weight: 600;
+  margin: 0;
+  color: inherit;
+}
+
+.highlight-box__content {
+  font-size: var(--font-size-base);
+  line-height: var(--line-height-relaxed);
+}
+
+.highlight-box__content ul,
+.highlight-box__content ol {
+  margin: var(--space-sm) 0;
+  padding-left: var(--space-lg);
+}
+
+.highlight-box__content ul {
+  list-style-type: disc;
+}
+
+.highlight-box__content ol {
+  list-style-type: decimal;
+}
+
+.highlight-box__content li {
+  margin-bottom: var(--space-xs);
+}
+
+/* Eligibility Box - Green theme for requirements */
+.highlight-box--eligibility {
+  background-color: #f0fff4;
+  border-color: var(--color-secondary);
+  color: #22543d;
+}
+
+.highlight-box--eligibility .highlight-box__title {
+  color: #22543d;
+}
+
+/* Documents Box - Blue theme for paperwork */
+.highlight-box--documents {
+  background-color: #ebf8ff;
+  border-color: var(--color-link);
+  color: #2c5282;
+}
+
+.highlight-box--documents .highlight-box__title {
+  color: #2c5282;
+}
+
+/* Fees Box - Orange/amber theme for costs */
+.highlight-box--fees {
+  background-color: #fffaf0;
+  border-color: #dd6b20;
+  color: #744210;
+}
+
+.highlight-box--fees .highlight-box__title {
+  color: #744210;
+}
+
+/* Tips Box - Purple theme for important notes */
+.highlight-box--tips {
+  background-color: #faf5ff;
+  border-color: #805ad5;
+  color: #44337a;
+}
+
+.highlight-box--tips .highlight-box__title {
+  color: #44337a;
+}
+
+/* FAQ Section Styles */
+/* Requirements: 4.5 - FAQ section with expandable format */
+
+.faq-section {
+  margin: var(--space-xl) 0;
+  padding: var(--space-lg);
+  background-color: var(--color-backgroundAlt);
+  border-radius: var(--radius-lg);
+}
+
+.faq-title {
+  font-size: var(--font-size-2xl);
+  font-weight: 600;
+  margin-bottom: var(--space-lg);
+  color: var(--color-text);
+}
+
+.faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.faq-item {
+  background-color: var(--color-background);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid var(--color-backgroundAlt);
+}
+
+.faq-question {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-md) var(--space-lg);
+  background: none;
+  border: none;
+  cursor: pointer;
+  text-align: left;
+  font-size: var(--font-size-base);
+  font-weight: 500;
+  color: var(--color-text);
+  min-height: 44px;
+  transition: background-color var(--transition-fast);
+}
+
+.faq-question:hover {
+  background-color: var(--color-backgroundAlt);
+}
+
+.faq-question:focus {
+  outline: 2px solid var(--color-primary);
+  outline-offset: -2px;
+}
+
+.faq-question-text {
+  flex: 1;
+  padding-right: var(--space-md);
+}
+
+.faq-toggle-icon {
+  font-size: var(--font-size-xl);
+  font-weight: 300;
+  color: var(--color-primary);
+  transition: transform var(--transition-fast);
+}
+
+.faq-question[aria-expanded="true"] .faq-toggle-icon {
+  transform: rotate(45deg);
+}
+
+.faq-answer {
+  display: none;
+  padding: 0 var(--space-lg) var(--space-lg);
+}
+
+.faq-question[aria-expanded="true"] + .faq-answer {
+  display: block;
+}
+
+.faq-answer-text {
+  font-size: var(--font-size-base);
+  line-height: var(--line-height-relaxed);
+  color: var(--color-text);
+}
+
+/* Microdata visibility - hide from visual but keep for schema */
+.faq-item[itemscope] {
+  /* Schema attributes don't affect visual display */
+}]]></b:skin>
+  <body>
+    <b:section id="custom-seo" class="custom-seo-section" showaddelement="yes">
+      <b:widget id="HTML6" type="HTML" version="2">
+        <b:includable id="main">
+          <b:if cond='data:content'>
+            <data:content/>
+          </b:if>
+        </b:includable>
+      </b:widget>
+    </b:section>
+    <header class="site-header" role="banner">
+      <b:section class="header-widgets" id="header">
+        <b:widget id="Header1" type="Header" version="2">
+          <b:includable id="main">
+            <div class="header-inner container">
+              <div class="header-logo-container">
+                <a expr:href="data:blog.homepageUrl" class="logo-link" aria-label="Go to homepage">
+                  <b:if cond='data:useImage'>
+                    <div class="logo-image-wrapper">
+                      <img expr:src="data:sourceUrl" expr:alt="data:title" class="logo-image" loading="eager" decoding="async"/>
+                    </div>
+                  <b:else/>
+                    <b:if cond='data:blog.pageType == "index"'>
+                      <h1 class="site-title text-logo">
+                        <data:title/>
+                      </h1>
+                    <b:else/>
+                      <span class="site-title text-logo">
+                        <data:title/>
+                      </span>
+                    </b:if>
+                  </b:if>
+                </a>
+              </div>
+              <div class="header-actions-mobile mobile-only">
+                <button class="search-toggle btn touch-target" type="button" aria-label="Toggle search" aria-expanded="false" aria-controls="search-form">
+                  <svg class="search-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <circle cx="11" cy="11" r="8"/>
+                    <path d="M21 21l-4.35-4.35"/>
+                  </svg>
+                </button>
+                <button class="mobile-menu-toggle touch-target" type="button" aria-label="Toggle mobile menu" aria-expanded="false" aria-controls="mobile-nav">
+                  <span class="hamburger-line" aria-hidden="true"/>
+                  <span class="hamburger-line" aria-hidden="true"/>
+                  <span class="hamburger-line" aria-hidden="true"/>
+                </button>
+              </div>
+            </div>
+            <div id="search-form" class="search-form-container hidden" role="search">
+              <form expr:action="data:blog.searchUrl" method="get" class="search-form">
+                <label for="search-input" class="sr-only">
+                  Search this blog
+                </label>
+                <input type="search" id="search-input" name="q" class="search-input" placeholder="Search articles..." aria-label="Search articles"/>
+                <button type="submit" class="search-submit btn btn-primary touch-target" aria-label="Submit search">
+                  Search
+                </button>
+              </form>
+            </div>
+          </b:includable>
+        </b:widget>
+        <b:widget id="LinkList3" type="LinkList" version="2">
+          <b:includable id="main">
+            <nav class="primary-nav" aria-label="Primary navigation" role="navigation">
+              <ul class="nav-menu" role="menubar">
+                <b:loop values="data:links" var="link">
+                  <li class="nav-item" role="none">
+                    <a expr:href="data:link.target" class="nav-link touch-target" role="menuitem">
+                      <data:link.name/>
+                    </a>
+                  </li>
+                </b:loop>
+              </ul>
+            </nav>
+          </b:includable>
+        </b:widget>
+        <b:widget id="LinkList4" type="LinkList" version="2">
+          <b:includable id="main">
+            <nav id="mobile-nav" class="mobile-nav hidden" aria-label="Mobile navigation" role="navigation">
+              <ul class="mobile-nav-menu" role="menu">
+                <b:loop values="data:links" var="link">
+                  <li class="mobile-nav-item" role="none">
+                    <a expr:href="data:link.target" class="mobile-nav-link touch-target" role="menuitem">
+                      <data:link.name/>
+                    </a>
+                  </li>
+                </b:loop>
+              </ul>
+            </nav>
+          </b:includable>
+        </b:widget>
+      </b:section>
+    </header>
+    <b:section class="ad-section ad-header-section" id="ad-header" showaddelement="yes">
+      <b:widget id="HTML8" type="HTML" version="2">
+        <b:includable id="main">
+          <b:if cond='data:content != ""'>
+            <div class="ad-container" aria-label="Advertisement" role="complementary">
+              <data:content/>
+            </div>
+          </b:if>
+        </b:includable>
+      </b:widget>
+    </b:section>
+    <b:if cond='data:blog.pageType == "index"'>
+      <b:if cond='!data:blog.searchQuery'>
+        <div class="homepage">
+          <b:section class="hero-section" id="hero" showaddelement="yes">
+            <b:widget id="HTML2" type="HTML" version="2">
+              <b:includable id="main">
+                <b:if cond='data:content != ""'>
+                  <div class="hero-wrapper" aria-label="Welcome">
+                    <div class="container">
+                      <div class="hero-content">
+                        <data:content/>
+                      </div>
+                    </div>
+                  </div>
+                </b:if>
+              </b:includable>
+            </b:widget>
+          </b:section>
+          <b:section class="featured-section" id="featured" showaddelement="yes">
+            <b:widget id="HTML3" type="HTML" version="2">
+              <b:includable id="main">
+                <b:if cond='data:content != ""'>
+                  <section class="featured-guides-section" aria-label="Featured Content">
+                    <div class="container">
+                      <data:content/>
+                    </div>
+                  </section>
+                </b:if>
+              </b:includable>
+            </b:widget>
+          </b:section>
+          <b:section class="stats-section" id="stats" showaddelement="yes">
+            <b:widget id="HTML4" type="HTML" version="2">
+              <b:includable id="main">
+                <b:if cond='data:content != ""'>
+                  <section class="trust-indicators-section" aria-label="Statistics">
+                    <div class="container">
+                      <data:content/>
+                    </div>
+                  </section>
+                </b:if>
+              </b:includable>
+            </b:widget>
+          </b:section>
+          <b:section class="latest-posts-section" id="latest-posts" showaddelement="yes">
+            <b:widget id="Blog2" type="Blog" version="2">
+              <b:includable id="main">
+                <div class="container">
+                  <div class="section-header">
+                    <h2 class="section-title">
+                      Latest Articles
+                    </h2>
+                    <p class="section-subtitle">
+                      Stay updated with the latest information
+                    </p>
+                  </div>
+                  <b:if cond='data:posts.notEmpty'>
+                    <div class="latest-posts-grid">
+                      <b:loop values="data:posts" var="post">
+                        <article class="latest-post-card">
+                          <a expr:href="data:post.url" class="post-card-link touch-target">
+                            <b:if cond='data:post.featuredImage'>
+                              <div class="post-card-thumbnail">
+                                <img expr:src="data:post.featuredImage" expr:alt="data:post.title" class="post-card-image" loading="lazy"/>
+                              </div>
+                            </b:if>
+                            <div class="post-card-content">
+                              <h3 class="post-card-title">
+                                <data:post.title/>
+                              </h3>
+                              <p class="post-card-excerpt">
+                                <data:post.snippet/>
+                              </p>
+                              <time expr:datetime="data:post.timestampISO8601" class="post-card-date">
+                                <data:post.timestamp/>
+                              </time>
+                            </div>
+                          </a>
+                        </article>
+                      </b:loop>
+                    </div>
+                  <b:else/>
+                    <div class="no-articles-container">
+                      <div class="no-articles-icon" aria-hidden="true">
+                        📚
+                      </div>
+                      <h3 class="no-articles-title">
+                        Coming Soon!
+                      </h3>
+                      <p class="no-articles-message">
+                        We&apos;re preparing comprehensive guides to help you study in India. Subscribe to get notified when new articles are published.
+                      </p>
+                    </div>
+                  </b:if>
+                </div>
+              </b:includable>
+            </b:widget>
+          </b:section>
+        </div>
+      <b:else/>
+        <div class="search-page">
+          <div class="search-results-header">
+            <div class="container">
+              <div class="search-header-content">
+                <div class="search-icon-large" aria-hidden="true">
+                  🔍
+                </div>
+                <h1 class="search-results-title">
+                  Search Results for: 
+                  <span class="search-query">
+                    <data:blog.searchQuery/>
+                  </span>
+                </h1>
+                <p class="search-results-subtitle">
+                  Showing articles matching your search
+                </p>
+              </div>
+            </div>
+          </div>
+          <section class="search-results-section">
+            <div class="container">
+              <b:section class="search-results-wrapper" id="search-results">
+                <b:widget id="Blog3" type="Blog" version="2">
+                  <b:includable id="main">
+                    <b:if cond='data:posts.notEmpty'>
+                      <div class="search-results-grid">
+                        <b:loop values="data:posts" var="post">
+                          <article class="search-result-card">
+                            <a expr:href="data:post.url" class="search-result-link touch-target">
+                              <b:if cond='data:post.featuredImage'>
+                                <div class="search-result-thumbnail">
+                                  <img expr:src="data:post.featuredImage" expr:alt="data:post.title" class="search-result-image" loading="lazy"/>
+                                </div>
+                              </b:if>
+                              <div class="search-result-content">
+                                <h2 class="search-result-title">
+                                  <data:post.title/>
+                                </h2>
+                                <p class="search-result-excerpt">
+                                  <data:post.snippet/>
+                                </p>
+                                <div class="search-result-meta">
+                                  <time expr:datetime="data:post.timestampISO8601" class="search-result-date">
+                                    <data:post.timestamp/>
+                                  </time>
+                                  <b:if cond='data:post.labels'>
+                                    <div class="search-result-labels">
+                                      <b:loop values="data:post.labels" var="label">
+                                        <span class="result-label">
+                                          <data:label.name/>
+                                        </span>
+                                      </b:loop>
+                                    </div>
+                                  </b:if>
+                                </div>
+                              </div>
+                            </a>
+                          </article>
+                        </b:loop>
+                      </div>
+                    <b:else/>
+                      <div class="no-search-results">
+                        <div class="no-results-icon" aria-hidden="true">
+                          😕
+                        </div>
+                        <h2 class="no-results-title">
+                          No Results Found
+                        </h2>
+                        <p class="no-results-message">
+                          We couldn&apos;t find any articles matching your search. Try different keywords or browse our categories.
+                        </p>
+                        <div class="no-results-suggestions">
+                          <h3 class="suggestions-title">
+                            Popular Topics:
+                          </h3>
+                          <div class="suggestion-tags">
+                            <a href="/search/label/Admission" class="suggestion-tag">
+                              Admission
+                            </a>
+                            <a href="/search/label/Scholarships" class="suggestion-tag">
+                              Scholarships
+                            </a>
+                            <a href="/search/label/Visa" class="suggestion-tag">
+                              Visa
+                            </a>
+                            <a href="/search/label/Cost" class="suggestion-tag">
+                              Cost of Study
+                            </a>
+                          </div>
+                        </div>
+                      </div>
+                    </b:if>
+                  </b:includable>
+                </b:widget>
+              </b:section>
+            </div>
+          </section>
+        </div>
+      </b:if>
+    </b:if>
+    <b:if cond='data:blog.pageType != "index"'>
+      <div class="container">
+        <div class="layout">
+          <div class="main-content">
+            <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+              <ol class="breadcrumb-list" itemscope="itemscope" itemtype="https://schema.org/BreadcrumbList">
+                <li class="breadcrumb-item" itemprop="itemListElement" itemscope="itemscope" itemtype="https://schema.org/ListItem">
+                  <a expr:href="data:blog.homepageUrl" itemprop="item">
+                    <span itemprop="name">
+                      Home
+                    </span>
+                  </a>
+                  <meta itemprop="position" content="1"/>
+                </li>
+                <b:if cond='data:blog.pageType == "item"'>
+                  <li class="breadcrumb-item active" itemprop="itemListElement" itemscope="itemscope" itemtype="https://schema.org/ListItem">
+                    <span itemprop="name">
+                      <data:post.title/>
+                    </span>
+                    <meta expr:content="data:post.url" itemprop="item"/>
+                    <meta itemprop="position" content="2"/>
+                  </li>
+                </b:if>
+              </ol>
+            </nav>
+            <main class="site-main" role="main" id="main-content">
+              <b:section class="main-content-section" id="main-content">
+                <b:widget id="Blog1" type="Blog" version="2">
+                  <b:includable id="main">
+                    <b:if cond='data:blog.pageType == "error_page"'>
+                      <div class="error-page error-404">
+                        <div class="error-icon" aria-hidden="true">
+                          🔍
+                        </div>
+                        <h1 class="error-title">
+                          Page Not Found
+                        </h1>
+                        <p class="error-message">
+                          Sorry, the page you&apos;re looking for doesn&apos;t exist or has been moved.
+                        </p>
+                        <div class="error-suggestions">
+                          <h2 class="suggestions-title">
+                            You might want to:
+                          </h2>
+                          <ul class="suggestions-list">
+                            <li>
+                              <a href="/" class="touch-target">
+                                Go to Homepage
+                              </a>
+                            </li>
+                            <li>
+                              <a href="/p/admission-guide.html" class="touch-target">
+                                Read Admission Guide
+                              </a>
+                            </li>
+                            <li>
+                              <a href="/p/scholarships.html" class="touch-target">
+                                Explore Scholarships
+                              </a>
+                            </li>
+                            <li>
+                              <a href="/p/contact.html" class="touch-target">
+                                Contact Us
+                              </a>
+                            </li>
+                          </ul>
+                        </div>
+                      </div>
+                    <b:else/>
+                      <b:if cond='data:blog.pageType != "index"'>
+                        <b:if cond='data:posts.notEmpty'>
+                          <b:loop values="data:posts" var="post">
+                            <article class="blog-post hentry" expr:id="&quot;post-&quot; + data:post.id" itemscope="itemscope" itemtype="https://schema.org/BlogPosting">
+                              <header class="article-header">
+                                <h1 class="post-title">
+                                  <data:post.title/>
+                                </h1>
+                                <div class="post-meta">
+                                  <span class="post-author">
+                                    <span class="meta-label">
+                                      By 
+                                    </span>
+                                    <a expr:href="data:post.author.profileUrl" class="author-link" rel="author">
+                                      <data:post.author.name/>
+                                    </a>
+                                  </span>
+                                  <span class="post-date">
+                                    <time expr:datetime="data:post.timestampISO8601" class="published-date">
+                                      <data:post.timestamp/>
+                                    </time>
+                                  </span>
+                                  <b:if cond='data:post.lastUpdatedISO8601 != data:post.timestampISO8601'>
+                                    <span class="post-updated">
+                                      <span class="meta-label">
+                                        Updated: 
+                                      </span>
+                                      <time expr:datetime="data:post.lastUpdatedISO8601" class="updated-date">
+                                        <data:post.lastUpdated/>
+                                      </time>
+                                    </span>
+                                  </b:if>
+                                  <b:if cond='data:post.labels'>
+                                    <span class="post-labels">
+                                      <span class="meta-label">
+                                        Categories: 
+                                      </span>
+                                      <b:loop values="data:post.labels" var="label">
+                                        <a expr:href="data:label.url" class="label-link" rel="tag">
+                                          <data:label.name/>
+                                        </a>
+                                        <b:if cond='data:label.isLast == "false"'>
+                                          , 
+                                        </b:if>
+                                      </b:loop>
+                                    </span>
+                                  </b:if>
+                                </div>
+                              </header>
+                              <section class="post-content">
+                                <div class="post-body entry-content">
+                                  <data:post.body/>
+                                </div>
+                              </section>
+                              <footer class="post-footer">
+                                <div class="post-share">
+                                  <span class="share-label">
+                                    Share this post
+                                  </span>
+                                </div>
+                              </footer>
+                            </article>
+                          </b:loop>
+                        <b:else/>
+                          <div class="no-posts-container">
+                            <div class="no-posts-icon" aria-hidden="true">
+                              📝
+                            </div>
+                            <h2 class="no-posts-title">
+                              No Posts Yet
+                            </h2>
+                            <p class="no-posts-message">
+                              We&apos;re working on creating valuable content for you. Check back soon for guides on studying in India from Bangladesh!
+                            </p>
+                            <div class="no-posts-cta">
+                              <a href="/p/contact.html" class="btn btn-primary touch-target">
+                                Contact Us
+                              </a>
+                              <a href="/" class="btn btn-secondary touch-target">
+                                Go Home
+                              </a>
+                            </div>
+                          </div>
+                        </b:if>
+                      </b:if>
+                    </b:if>
+                  </b:includable>
+                </b:widget>
+              </b:section>
+            </main>
+            <b:section class="ad-section ad-in-content-section" id="ad-in-content" showaddelement="yes">
+              <b:widget id="HTML9" type="HTML" version="2">
+                <b:includable id="main">
+                  <b:if cond='data:content != ""'>
+                    <div class="ad-container" aria-label="Advertisement" role="complementary">
+                      <data:content/>
+                    </div>
+                  </b:if>
+                </b:includable>
+              </b:widget>
+            </b:section>
+            <b:if cond='data:blog.pageType == "item"'>
+              <section class="comments-section" id="comments" aria-labelledby="comments-section">
+                <header class="comments-header">
+                  <h2 class="comments-title" id="comments-section">
+                    <span class="comments-count">
+                      <data:post.numberOfComments/>
+                    </span>
+                     
+                    <b:if cond='data:post.numberOfComments == 1'>
+                      Comment
+                    <b:else/>
+                      Comments
+                    </b:if>
+                  </h2>
+                </header>
+                <b:if cond='data:post.numberOfComments > 0'>
+                  <section class="comments-list" aria-label="Comments">
+                    <b:loop values="data:post.comments" var="comment">
+                      <article class="comment-item" expr:id="&quot;comment-&quot; + data:comment.id" itemscope="itemscope" itemtype="https://schema.org/Comment">
+                        <header class="comment-header">
+                          <div class="comment-avatar">
+                            <img expr:src="data:comment.authorAvatarSrc" expr:alt="data:comment.author + &quot; avatar&quot;" class="comment-avatar-image" width="48" height="48" loading="lazy"/>
+                          </div>
+                          <div class="comment-meta">
+                            <span class="comment-author" itemprop="author" itemscope="itemscope" itemtype="https://schema.org/Person">
+                              <b:if cond='data:comment.authorUrl'>
+                                <a expr:href="data:comment.authorUrl" class="comment-author-link" rel="nofollow external" itemprop="url">
+                                  <span itemprop="name">
+                                    <data:comment.author/>
+                                  </span>
+                                </a>
+                              <b:else/>
+                                <span itemprop="name">
+                                  <data:comment.author/>
+                                </span>
+                              </b:if>
+                            </span>
+                            <time expr:datetime="data:comment.timestampISO8601" class="comment-date" itemprop="dateCreated">
+                              <data:comment.timestamp/>
+                            </time>
+                          </div>
+                        </header>
+                        <div class="comment-body" itemprop="text">
+                          <data:comment.body/>
+                        </div>
+                        <footer class="comment-footer">
+                          <a expr:href="data:comment.url" class="comment-permalink touch-target" rel="bookmark" aria-label="Permalink to this comment">
+                            Permalink
+                          </a>
+                        </footer>
+                      </article>
+                    </b:loop>
+                  </section>
+                <b:else/>
+                  <p class="no-comments-message">
+                    Be the first to share your thoughts on this article!
+                  </p>
+                </b:if>
+                <b:if cond='data:post.allowComments'>
+                  <div class="comment-form-container">
+                    <h3 class="comment-form-title" id="comment-form-heading">
+                      Leave a Comment
+                    </h3>
+                    <p class="comment-form-description">
+                      Share your thoughts or questions about this article.
+                    </p>
+                    <div class="comment-form-wrapper">
+                      <b:include data="post" name="comment-form"/>
+                    </div>
+                  </div>
+                </b:if>
+              </section>
+            </b:if>
+          </div>
+          <aside class="sidebar" role="complementary" aria-label="Sidebar">
+            <b:section class="sidebar-widgets" id="sidebar" showaddelement="yes">
+              <b:widget id="BlogSearch1" type="BlogSearch" version="2">
+                <b:includable id="main">
+                  <div class="widget-wrapper">
+                    <h3 class="widget-title">
+                      Search
+                    </h3>
+                    <div class="widget-content">
+                      <form expr:action="data:blog.searchUrl" method="get" class="sidebar-search-form" role="search">
+                        <label for="sidebar-search-input" class="sr-only">
+                          Search this blog
+                        </label>
+                        <div class="search-input-wrapper">
+                          <input type="search" id="sidebar-search-input" name="q" class="sidebar-search-input" placeholder="Search articles..." aria-label="Search articles"/>
+                          <button type="submit" class="sidebar-search-button btn btn-primary touch-target" aria-label="Submit search">
+                            <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                              <circle cx="11" cy="11" r="8"/>
+                              <path d="M21 21l-4.35-4.35"/>
+                            </svg>
+                          </button>
+                        </div>
+                      </form>
+                    </div>
+                  </div>
+                </b:includable>
+              </b:widget>
+              <b:widget id="PopularPosts1" type="PopularPosts" version="2">
+                <b:includable id="main">
+                  <b:if cond='data:posts.notEmpty'>
+                    <div class="widget-wrapper">
+                      <h3 class="widget-title">
+                        Popular Posts
+                      </h3>
+                      <div class="widget-content">
+                        <ul class="popular-posts-list">
+                          <b:loop values="data:posts" var="post">
+                            <li class="popular-post-item">
+                              <a expr:href="data:post.href" class="popular-post-link touch-target">
+                                <b:if cond='data:post.featuredImage'>
+                                  <div class="popular-post-thumbnail">
+                                    <img expr:src="data:post.featuredImage" expr:alt="data:post.title" class="popular-post-image" loading="lazy" width="80" height="60"/>
+                                  </div>
+                                </b:if>
+                                <div class="popular-post-info">
+                                  <span class="popular-post-title">
+                                    <data:post.title/>
+                                  </span>
+                                </div>
+                              </a>
+                            </li>
+                          </b:loop>
+                        </ul>
+                      </div>
+                    </div>
+                  </b:if>
+                </b:includable>
+              </b:widget>
+              <b:widget id="Label1" type="Label" version="2">
+                <b:includable id="main">
+                  <b:if cond='data:labels.notEmpty'>
+                    <div class="widget-wrapper">
+                      <h3 class="widget-title">
+                        Categories
+                      </h3>
+                      <div class="widget-content">
+                        <ul class="labels-list">
+                          <b:loop values="data:labels" var="label">
+                            <li class="label-item">
+                              <a expr:href="data:label.url" class="label-link touch-target" rel="tag">
+                                <span class="label-name">
+                                  <data:label.name/>
+                                </span>
+                                <span class="label-count">
+                                  (
+                                  <data:label.count/>
+                                  )
+                                </span>
+                              </a>
+                            </li>
+                          </b:loop>
+                        </ul>
+                      </div>
+                    </div>
+                  </b:if>
+                </b:includable>
+              </b:widget>
+              <b:widget id="HTML5" type="HTML" version="2">
+                <b:includable id="main">
+                  <b:if cond='data:content != ""'>
+                    <div class="widget-wrapper custom-html-widget">
+                      <b:if cond='data:title != ""'>
+                        <h3 class="widget-title">
+                          <data:title/>
+                        </h3>
+                      </b:if>
+                      <div class="widget-content">
+                        <data:content/>
+                      </div>
+                    </div>
+                  </b:if>
+                </b:includable>
+              </b:widget>
+              <div class="ad-container ad-sidebar" id="ad-sidebar-1" aria-label="Advertisement">
+                <div class="ad-placeholder">
+                  &lt;!-- Ad code here --&gt;
+                </div>
+              </div>
+            </b:section>
+          </aside>
+        </div>
+      </div>
+    </b:if>
+    <b:section class="ad-section ad-footer-section" id="ad-footer" showaddelement="yes">
+      <b:widget id="HTML11" type="HTML" version="2">
+        <b:includable id="main">
+          <b:if cond='data:content != ""'>
+            <div class="ad-container" aria-label="Advertisement" role="complementary">
+              <data:content/>
+            </div>
+          </b:if>
+        </b:includable>
+      </b:widget>
+    </b:section>
+    <footer class="site-footer" role="contentinfo">
+      <div class="footer-inner container">
+        <div class="footer-columns-wrapper">
+          <b:section class="footer-column-section" id="footer-col-1" showaddelement="yes">
+            <b:widget id="LinkList5" type="LinkList" version="2">
+              <b:includable id="main">
+                <b:if cond='data:links.notEmpty'>
+                  <div class="footer-column">
+                    <b:if cond='data:title != ""'>
+                      <h4 class="footer-column-title">
+                        <data:title/>
+                      </h4>
+                    </b:if>
+                    <ul class="footer-links">
+                      <b:loop values="data:links" var="link">
+                        <li class="footer-link-item">
+                          <a expr:href="data:link.target" class="footer-link touch-target">
+                            <data:link.name/>
+                          </a>
+                        </li>
+                      </b:loop>
+                    </ul>
+                  </div>
+                </b:if>
+              </b:includable>
+            </b:widget>
+          </b:section>
+          <b:section class="footer-column-section" id="footer-col-2" showaddelement="yes">
+            <b:widget id="LinkList6" type="LinkList" version="2">
+              <b:includable id="main">
+                <b:if cond='data:links.notEmpty'>
+                  <div class="footer-column">
+                    <b:if cond='data:title != ""'>
+                      <h4 class="footer-column-title">
+                        <data:title/>
+                      </h4>
+                    </b:if>
+                    <ul class="footer-links">
+                      <b:loop values="data:links" var="link">
+                        <li class="footer-link-item">
+                          <a expr:href="data:link.target" class="footer-link touch-target">
+                            <data:link.name/>
+                          </a>
+                        </li>
+                      </b:loop>
+                    </ul>
+                  </div>
+                </b:if>
+              </b:includable>
+            </b:widget>
+          </b:section>
+          <b:section class="footer-column-section" id="footer-col-3" showaddelement="yes">
+            <b:widget id="LinkList7" type="LinkList" version="2">
+              <b:includable id="main">
+                <b:if cond='data:links.notEmpty'>
+                  <div class="footer-column">
+                    <b:if cond='data:title != ""'>
+                      <h4 class="footer-column-title">
+                        <data:title/>
+                      </h4>
+                    </b:if>
+                    <ul class="footer-links">
+                      <b:loop values="data:links" var="link">
+                        <li class="footer-link-item">
+                          <a expr:href="data:link.target" class="footer-link touch-target">
+                            <data:link.name/>
+                          </a>
+                        </li>
+                      </b:loop>
+                    </ul>
+                  </div>
+                </b:if>
+              </b:includable>
+            </b:widget>
+          </b:section>
+          <b:section class="footer-column-section" id="footer-col-4" showaddelement="yes">
+            <b:widget id="HTML7" type="HTML" version="2">
+              <b:includable id="main">
+                <b:if cond='data:content != ""'>
+                  <div class="footer-column">
+                    <b:if cond='data:title != ""'>
+                      <h4 class="footer-column-title">
+                        <data:title/>
+                      </h4>
+                    </b:if>
+                    <div class="footer-column-content">
+                      <data:content/>
+                    </div>
+                  </div>
+                </b:if>
+              </b:includable>
+            </b:widget>
+          </b:section>
+        </div>
+        <b:section class="footer-credits-section" id="footer-credits" showaddelement="yes">
+          <b:widget id="Text2" type="Text" version="2">
+            <b:includable id="main">
+              <b:if cond='data:content != ""'>
+                <div class="footer-credits">
+                  <data:content/>
+                </div>
+              </b:if>
+            </b:includable>
+          </b:widget>
+        </b:section>
+        <div class="footer-copyright">
+          <p class="copyright-text">
+            © 
+            <script type="text/javascript">//<![CDATA[
+document.write(new Date().getFullYear())
+//]]></script>
+             
+            <data:blog.title/>
+            . All rights reserved.
+          </p>
+        </div>
+      </div>
+    </footer>
+    <div class="lead-generation-components">
+      <b:section class="sticky-actions-section" id="sticky-actions" showaddelement="yes">
+        <b:widget id="LinkList1" type="LinkList" version="2">
+          <b:includable id="main">
+            <b:if cond='data:links.notEmpty'>
+              <div class="sticky-cta-container" role="complementary" aria-label="Quick actions">
+                <b:loop values="data:links" var="link">
+                  <a expr:href="data:link.target" expr:class="&quot;cta-button &quot; + (data:link.name contains &quot;Apply&quot; ? &quot;cta-apply&quot; : &quot;cta-counseling&quot;) + &quot; touch-target&quot;" role="button">
+                    <b:if cond='data:link.name contains "Apply"'>
+                      <span class="cta-icon" aria-hidden="true">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                          <polyline points="14 2 14 8 20 8"/>
+                        </svg>
+                      </span>
+                    </b:if>
+                    <b:else/>
+                    <span class="cta-text">
+                      <data:link.name/>
+                    </span>
+                  </a>
+                </b:loop>
+              </div>
+            </b:if>
+          </b:includable>
+        </b:widget>
+      </b:section>
+      <b:section class="floating-whatsapp-section" id="floating-whatsapp" showaddelement="yes">
+        <b:widget id="LinkList2" type="LinkList" version="2">
+          <b:includable id="main">
+            <b:if cond='data:links.notEmpty'>
+              <b:loop values="data:links" var="link">
+                <a expr:href="data:link.target" class="whatsapp-button touch-target" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp" role="button">
+                  <svg class="whatsapp-icon" width="28" height="28" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+                  </svg>
+                </a>
+              </b:loop>
+            </b:if>
+          </b:includable>
+        </b:widget>
+      </b:section>
+    </div>
+    <b:if cond='data:blog.pageType == "item"'>
+      <script type="application/ld+json">//<![CDATA[
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "<data:post.title/>",
+  "datePublished": "<data:post.timestampISO8601/>",
+  "dateModified": "<data:post.lastUpdatedISO8601/>",
+  "author": {
+    "@type": "Person",
+    "name": "<data:post.author.name/>"
+  },
+  "publisher": {
+    "@type": "EducationalOrganization",
+    "name": "<data:blog.title/>",
+    "url": "<data:blog.homepageUrl/>"
+  },
+  "description": "<data:post.snippet/>",
+  "image": "<data:post.featuredImage/>",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "<data:post.url/>"
+  }
+}
+//]]></script>
+      <script type="application/ld+json">//<![CDATA[
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "<data:blog.homepageUrl/>"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "<data:post.title/>",
+      "item": "<data:post.url/>"
+    }
+  ]
+}
+//]]></script>
+    </b:if>
+    <script type="text/javascript">//<![CDATA[
+(function() {
+  'use strict';
+  
+  // Mobile menu toggle
+  var mobileMenuToggle = document.querySelector('.mobile-menu-toggle');
+  var mobileNav = document.getElementById('mobile-nav');
+  
+  if (mobileMenuToggle && mobileNav) {
+    mobileMenuToggle.addEventListener('click', function() {
+      var expanded = this.getAttribute('aria-expanded') === 'true';
+      this.setAttribute('aria-expanded', !expanded);
+      mobileNav.classList.toggle('hidden');
+    });
+  }
+  
+  // Search toggle
+  var searchToggle = document.querySelector('.search-toggle');
+  var searchForm = document.getElementById('search-form');
+  
+  if (searchToggle && searchForm) {
+    searchToggle.addEventListener('click', function() {
+      var expanded = this.getAttribute('aria-expanded') === 'true';
+      this.setAttribute('aria-expanded', !expanded);
+      searchForm.classList.toggle('hidden');
+      if (!expanded) {
+        var input = searchForm.querySelector('input[type="search"]');
+        if (input) input.focus();
+      }
+    });
+  }
+  
+  // FAQ accordion
+  var faqQuestions = document.querySelectorAll('.faq-question');
+  faqQuestions.forEach(function(question) {
+    question.addEventListener('click', function() {
+      var expanded = this.getAttribute('aria-expanded') === 'true';
+      this.setAttribute('aria-expanded', !expanded);
+    });
+  });
+  
+  // Sticky header shadow on scroll
+  var header = document.querySelector('.site-header');
+  if (header) {
+    window.addEventListener('scroll', function() {
+      if (window.scrollY > 10) {
+        header.classList.add('scrolled');
+      } else {
+        header.classList.remove('scrolled');
+      }
+    });
+  }
+})();
+//]]></script>
+  </body>
+</html>

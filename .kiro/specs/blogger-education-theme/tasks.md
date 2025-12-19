@@ -1,0 +1,318 @@
+# Implementation Plan
+
+- [x] 1. Set up project structure and utilities
+  - [x] 1.1 Create project directory structure with src/, tests/, and dist/ folders
+    - Set up TypeScript configuration for the project
+    - Create package.json with dependencies (fast-check, vitest, xml2js)
+    - _Requirements: 7.1, 10.1_
+  - [x] 1.2 Implement XML builder utility for Blogger theme generation
+    - Create functions for XML element creation with proper escaping
+    - Implement CDATA section handling for CSS and JavaScript
+    - Implement namespace declaration helpers (xmlns:b, xmlns:data, xmlns:expr)
+    - _Requirements: 10.1, 10.2_
+  - [x] 1.3 Write property test for XML round-trip consistency
+    - **Property 1: XML Round-Trip Consistency**
+    - **Validates: Requirements 10.2, 10.4**
+  - [x] 1.4 Write property test for valid Blogger XML structure
+    - **Property 12: Valid Blogger XML Structure**
+    - **Validates: Requirements 7.1, 10.1**
+
+- [x] 2. Implement theme variable system
+  - [x] 2.1 Create Variable tag generator for Blogger theme customization
+    - Implement color variable definitions (primary, secondary, background, text)
+    - Implement font variable definitions (body, heading)
+    - Implement layout toggle variables
+    - _Requirements: 7.2, 5.1, 5.2, 5.3_
+  - [x] 2.2 Write property test for theme variable exposure
+    - **Property 13: Theme Variable Exposure**
+    - **Validates: Requirements 7.2**
+
+
+- [x] 3. Implement CSS foundation and design system
+  - [x] 3.1 Create CSS reset and base styles
+    - Implement modern CSS reset for consistent cross-browser rendering
+    - Define CSS custom properties for colors from theme variables
+    - Set up typography scale with Google Fonts (Inter/Poppins)
+    - _Requirements: 5.1, 5.2, 5.3, 5.4_
+  - [x] 3.2 Implement responsive grid system
+    - Create mobile-first breakpoint system (mobile, tablet, desktop)
+    - Implement flexible container and grid utilities
+    - _Requirements: 1.1, 1.2, 1.3_
+  - [x] 3.3 Write property test for minimum font size compliance
+    - **Property 11: Minimum Font Size Compliance**
+    - **Validates: Requirements 5.4**
+  - [x] 3.4 Write property test for text contrast ratio compliance
+    - **Property 17: Text Contrast Ratio Compliance**
+    - **Validates: Requirements 9.1**
+  - [x] 3.5 Write property test for touch target minimum size
+    - **Property 23: Touch Target Minimum Size**
+    - **Validates: Requirements 1.4**
+
+- [x] 4. Implement header section and navigation
+  - [x] 4.1 Create header section template with b:section
+    - Implement site logo/title with Blogger variable substitution
+    - Create primary navigation menu structure
+    - Add search toggle functionality
+    - _Requirements: 3.2, 7.3_
+  - [x] 4.2 Implement mobile navigation with sticky behavior
+    - Create hamburger menu toggle for mobile
+    - Implement sticky navigation bar CSS
+    - Add touch-friendly tap targets (44x44px minimum)
+    - _Requirements: 1.4, 1.5_
+  - [x] 4.3 Write property test for navigation ARIA labels
+    - **Property 20: Navigation ARIA Labels**
+    - **Validates: Requirements 9.4**
+
+- [x] 5. Checkpoint - Ensure all tests pass
+  - Ensure all tests pass, ask the user if questions arise.
+
+
+- [x] 6. Implement main content section and blog post template
+  - [x] 6.1 Create main content section with semantic HTML structure
+    - Implement b:section for main content area
+    - Create article template with proper semantic elements (article, header, section)
+    - Add main landmark element wrapper
+    - _Requirements: 3.2, 7.3_
+  - [x] 6.2 Implement blog post template with single H1
+    - Create post title as H1 element
+    - Implement post meta (author, date, labels)
+    - Add post body content area
+    - _Requirements: 3.1, 3.3_
+  - [x] 6.3 Implement last updated date display
+    - Add conditional display for modified date when different from publish date
+    - Format dates consistently
+    - _Requirements: 4.7_
+  - [x] 6.4 Write property test for single H1 per post
+    - **Property 2: Single H1 Per Post**
+    - **Validates: Requirements 3.1**
+  - [x] 6.5 Write property test for semantic element presence
+    - **Property 3: Semantic Element Presence**
+    - **Validates: Requirements 3.2**
+  - [x] 6.6 Write property test for heading hierarchy integrity
+    - **Property 4: Heading Hierarchy Integrity**
+    - **Validates: Requirements 3.3**
+  - [x] 6.7 Write property test for date display consistency
+    - **Property 10: Date Display Consistency**
+    - **Validates: Requirements 4.7**
+
+- [x] 7. Implement table of contents generator
+  - [x] 7.1 Create automatic TOC generation from headings
+    - Parse H2-H6 headings from post content
+    - Generate anchor links for each heading
+    - Create TOC HTML structure with proper nesting
+    - _Requirements: 4.3_
+  - [x] 7.2 Write property test for table of contents generation
+    - **Property 8: Table of Contents Generation**
+    - **Validates: Requirements 4.3**
+
+- [x] 8. Implement highlight boxes and educational content components
+  - [x] 8.1 Create styled highlight box components
+    - Implement eligibility box with distinct styling
+    - Implement documents required box
+    - Implement fees/cost box
+    - Implement tips/important notes box
+    - _Requirements: 4.4_
+  - [x] 8.2 Create FAQ section with schema support
+    - Implement FAQ container structure
+    - Add expandable question/answer format
+    - Prepare for FAQPage schema injection
+    - _Requirements: 4.5_
+  - [x] 8.3 Write property test for FAQ schema validity
+    - **Property 9: FAQ Schema Validity**
+    - **Validates: Requirements 4.5**
+
+
+- [x] 9. Checkpoint - Ensure all tests pass
+  - Ensure all tests pass, ask the user if questions arise.
+
+- [x] 10. Implement meta tags and SEO head section
+  - [x] 10.1 Create optimized head section with meta tags
+    - Implement title tag with Blogger variable substitution
+    - Add description meta tag with post excerpt fallback
+    - Add robots meta tag with appropriate directives
+    - Add canonical URL tag
+    - _Requirements: 3.4_
+  - [x] 10.2 Implement Google Fonts loading with optimization
+    - Add preconnect hints for Google Fonts
+    - Implement font-display: swap for non-blocking load
+    - _Requirements: 2.5_
+  - [x] 10.3 Write property test for required meta tags present
+    - **Property 5: Required Meta Tags Present**
+    - **Validates: Requirements 3.4**
+  - [x] 10.4 Write property test for font display swap
+    - **Property 22: Font Display Swap**
+    - **Validates: Requirements 2.5**
+
+- [x] 11. Implement Schema.org structured data
+  - [x] 11.1 Create BlogPosting schema markup
+    - Implement JSON-LD script with BlogPosting type
+    - Include headline, datePublished, dateModified, author, publisher
+    - Add image and description properties
+    - _Requirements: 3.6_
+  - [x] 11.2 Create BreadcrumbList schema markup
+    - Implement breadcrumb navigation HTML
+    - Add JSON-LD BreadcrumbList with itemListElement
+    - _Requirements: 3.7_
+  - [x] 11.3 Create EducationalOrganization schema markup
+    - Add organization schema in site header
+    - Include name, url, logo properties
+    - _Requirements: 3.8_
+  - [x] 11.4 Write property test for BlogPosting schema completeness
+    - **Property 6: BlogPosting Schema Completeness**
+    - **Validates: Requirements 3.6**
+  - [x] 11.5 Write property test for BreadcrumbList schema structure
+    - **Property 7: BreadcrumbList Schema Structure**
+    - **Validates: Requirements 3.7**
+
+- [x] 12. Implement sidebar section and widgets
+  - [x] 12.1 Create sidebar section with widget containers
+    - Implement b:section for sidebar
+    - Create widget wrapper templates
+    - Add responsive hiding for mobile
+    - _Requirements: 7.3, 1.3_
+  - [x] 12.2 Implement Popular Posts widget template
+    - Create custom rendering for popular posts
+    - Add thumbnail and title display
+    - _Requirements: 7.5_
+  - [x] 12.3 Implement Labels widget as category navigation
+    - Create label list with post counts
+    - Style as navigable categories
+    - _Requirements: 7.4_
+  - [x] 12.4 Implement Search widget
+    - Create search form with Blogger search action
+    - Style search input and button
+    - _Requirements: 7.5_
+  - [x] 12.5 Write property test for widget section availability
+    - **Property 14: Widget Section Availability**
+    - **Validates: Requirements 7.3**
+
+
+- [x] 13. Implement footer section
+  - [x] 13.1 Create footer section with multi-column layout
+    - Implement b:section for footer
+    - Create column structure for links
+    - Add copyright with dynamic year
+    - _Requirements: 7.3, 6.5_
+  - [x] 13.2 Add disclaimer section
+    - Create disclaimer container
+    - Style for visibility and trust
+    - _Requirements: 6.4_
+  - [x] 13.3 Add contact widget area
+    - Create placeholder for custom HTML contact form
+    - Style form container
+    - _Requirements: 6.3_
+
+- [x] 14. Checkpoint - Ensure all tests pass
+  - Ensure all tests pass, ask the user if questions arise.
+
+- [x] 15. Implement homepage template
+  - [x] 15.1 Create hero section for homepage
+    - Implement hero with value proposition text
+    - Add primary CTA button
+    - Style for impact and trust
+    - _Requirements: 4.1_
+  - [x] 15.2 Create featured guides section
+    - Implement grid for admission, scholarships, visa, cost guides
+    - Add icons and descriptions
+    - Link to category/label pages
+    - _Requirements: 4.2_
+  - [x] 15.3 Create trust indicators section
+    - Add experience/credentials display
+    - Style for credibility
+    - _Requirements: 4.6_
+  - [x] 15.4 Implement latest posts section
+    - Create post loop for recent articles
+    - Add thumbnail, title, excerpt display
+    - _Requirements: 4.2_
+
+- [x] 16. Implement lead generation components
+  - [x] 16.1 Create sticky CTA buttons
+    - Implement "Get Free Counseling" button with fixed positioning
+    - Implement "Apply Now" button
+    - Style for visibility without obstruction
+    - _Requirements: 6.1_
+  - [x] 16.2 Create floating WhatsApp button
+    - Implement lightweight WhatsApp chat link
+    - Add floating position (bottom-left)
+    - Style with WhatsApp brand color
+    - _Requirements: 6.2_
+
+- [x] 17. Implement ad placement containers
+  - [x] 17.1 Create ad placement areas with reserved height
+    - Add above-the-fold ad container
+    - Add in-content ad placeholder
+    - Add sidebar ad containers
+    - Set min-height to prevent CLS
+    - _Requirements: 8.1, 8.2_
+  - [x] 17.2 Implement mobile ad hiding for sidebar
+    - Add CSS media query to hide sidebar ads on mobile
+    - _Requirements: 8.3_
+  - [x] 17.3 Create sponsored post indicator styling
+    - Add distinct styling for sponsored content
+    - _Requirements: 8.4_
+  - [x] 17.4 Write property test for ad container height reservation
+    - **Property 15: Ad Container Height Reservation**
+    - **Validates: Requirements 8.2**
+  - [x] 17.5 Write property test for mobile sidebar ad hiding
+    - **Property 16: Mobile Sidebar Ad Hiding**
+    - **Validates: Requirements 8.3**
+
+
+- [x] 18. Implement accessibility features
+  - [x] 18.1 Add ARIA labels to navigation elements
+    - Add aria-label to nav elements
+    - Add aria-expanded to mobile menu toggle
+    - Add aria-hidden to decorative elements
+    - _Requirements: 9.4_
+  - [x] 18.2 Implement keyboard navigation and focus indicators
+    - Add visible :focus and :focus-visible styles
+    - Ensure logical tab order
+    - _Requirements: 9.2_
+  - [x] 18.3 Add alt attribute templates for images
+    - Ensure all img elements have alt attribute
+    - Use Blogger variables for dynamic alt text
+    - _Requirements: 9.3_
+  - [x] 18.4 Write property test for focus indicator presence
+    - **Property 18: Focus Indicator Presence**
+    - **Validates: Requirements 9.2**
+  - [x] 18.5 Write property test for image alt attribute template
+    - **Property 19: Image Alt Attribute Template**
+    - **Validates: Requirements 9.3**
+
+- [x] 19. Implement performance optimizations
+  - [x] 19.1 Add lazy loading to images
+    - Add loading="lazy" to below-fold images
+    - Implement native lazy loading for iframes
+    - _Requirements: 2.4_
+  - [x] 19.2 Implement reduced data mode support
+    - Add prefers-reduced-data media query
+    - Disable decorative images in reduced mode
+    - _Requirements: 2.7_
+  - [x] 19.3 Write property test for lazy loading attribute
+    - **Property 21: Lazy Loading Attribute**
+    - **Validates: Requirements 2.4**
+
+- [x] 20. Implement comment system
+  - [x] 20.1 Create SEO-friendly comment template
+    - Implement Blogger comment system integration
+    - Style comment list and form
+    - Add proper semantic markup
+    - _Requirements: 7.6_
+
+- [x] 21. Checkpoint - Ensure all tests pass
+  - Ensure all tests pass, ask the user if questions arise.
+
+- [x] 22. Assemble complete theme XML
+  - [x] 22.1 Combine all components into final theme XML
+    - Assemble XML with proper structure and namespaces
+    - Include all b:skin CSS within CDATA
+    - Include all templates and sections
+    - _Requirements: 7.1, 10.1_
+  - [x] 22.2 Validate and test theme XML
+    - Validate XML structure
+    - Test variable substitution
+    - Verify all sections are properly closed
+    - _Requirements: 10.1, 10.3_
+
+- [x] 23. Final Checkpoint - Ensure all tests pass
+  - Ensure all tests pass, ask the user if questions arise.

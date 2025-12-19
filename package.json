@@ -1,0 +1,39 @@
+{
+  "name": "scholardeck-blogger-theme",
+  "version": "1.0.0",
+  "description": "ScholarDeck - A modular, SEO-optimized, production-ready Blogger theme for any niche",
+  "type": "module",
+  "main": "dist/index.js",
+  "homepage": "https://scholardeck.blogspot.com",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/codermillat/scholardeck-blogger-theme"
+  },
+  "author": "codermillat",
+  "scripts": {
+    "build": "tsc",
+    "generate": "npm run build && node dist/generate-theme.js",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "keywords": [
+    "blogger",
+    "theme",
+    "template",
+    "seo",
+    "responsive",
+    "modular",
+    "open-source",
+    "scholardeck",
+    "blogspot"
+  ],
+  "license": "MIT",
+  "devDependencies": {
+    "@types/node": "^20.10.0",
+    "fast-check": "^3.14.0",
+    "typescript": "^5.3.0",
+    "vitest": "^1.0.0",
+    "xml2js": "^0.6.2",
+    "@types/xml2js": "^0.4.14"
+  }
+}
